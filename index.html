@@ -3,34 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PranaWeave — Partner & Testing Collaboration Portal</title>
+  <title>PranaWeave — Bio-Adaptive Textile &amp; Partner Portal</title>
   <style>
     :root {
       --primary: #14532d;
-      --primary-light: #166534;
+      --primary-deep: #0c3b1f;
+      --teal: #0f766e;
       --gold: #b45309;
+      --gold-soft: #fef9c3;
       --text: #0f172a;
       --muted: #334155;
-      --card: rgba(255, 255, 255, 0.90);
+      --subtle: #64748b;
+      --card: rgba(255, 255, 255, 0.92);
       --border: rgba(203, 213, 225, 0.85);
-      --notice-bg: rgba(254, 252, 232, 0.94);
+      --notice-bg: rgba(254, 252, 232, 0.95);
       --notice-border: #eab308;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
-      padding: 18px 16px 32px;
+      padding: 20px 16px 36px;
       position: relative;
       overflow-x: hidden;
-      /* Left: crisp cool snow & frost | Right: warm sunlight piercing through */
+      /* Left: crisp cool frost | Right: warm golden sunlight */
       background:
-        radial-gradient(circle at 92% 14%, rgba(255, 244, 184, 0.95) 0%, rgba(253, 224, 71, 0.35) 24%, rgba(255, 255, 255, 0) 52%),
-        linear-gradient(115deg, #e0f2fe 0%, #f0f9ff 36%, #fefce8 72%, #fde68a 100%);
+        radial-gradient(circle at 92% 12%, rgba(255, 246, 195, 0.96) 0%, rgba(253, 224, 71, 0.34) 24%, rgba(255, 255, 255, 0) 54%),
+        linear-gradient(118deg, #dbeafe 0%, #f0f9ff 36%, #fefce8 72%, #fde68a 100%);
     }
-    /* Sunlight rays & snow atmosphere overlay */
+
+    /* Ambient Snow-to-Sunlight Scenery */
     .scenery-layer {
       position: fixed;
       inset: 0;
@@ -38,6 +44,18 @@
       z-index: 0;
       overflow: hidden;
     }
+
+    .sun-glow {
+      position: absolute;
+      top: -12%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.55) 0%, rgba(253, 224, 71, 0.16) 48%, rgba(255, 255, 255, 0) 75%);
+      animation: sunPulse 9s ease-in-out infinite;
+    }
+
     .sun-beam {
       position: absolute;
       top: -18%;
@@ -46,139 +64,328 @@
       height: 120%;
       background: repeating-linear-gradient(
         -38deg,
-        rgba(254, 240, 138, 0.24) 0px,
-        rgba(254, 240, 138, 0.24) 28px,
-        rgba(255, 255, 255, 0) 28px,
+        rgba(254, 240, 138, 0.22) 0px,
+        rgba(254, 240, 138, 0.22) 26px,
+        rgba(255, 255, 255, 0) 26px,
         rgba(255, 255, 255, 0) 74px
       );
-      mask-image: radial-gradient(ellipse at 88% 18%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.15) 75%);
-      -webkit-mask-image: radial-gradient(ellipse at 88% 18%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.15) 75%);
+      mask-image: radial-gradient(ellipse at 88% 18%, rgba(0, 0, 0, 1) 14%, rgba(0, 0, 0, 0.12) 74%);
+      -webkit-mask-image: radial-gradient(ellipse at 88% 18%, rgba(0, 0, 0, 1) 14%, rgba(0, 0, 0, 0.12) 74%);
+      animation: beamDrift 12s ease-in-out infinite alternate;
     }
+
+    /* Delicate Drifting Frost Motes (Left Side) */
+    .frost-field span {
+      position: absolute;
+      top: -12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 8px rgba(186, 230, 253, 0.9);
+      animation: frostFall linear infinite;
+    }
+    .frost-field span:nth-child(1) { left: 6%;  width: 5px; height: 5px; animation-duration: 14s; animation-delay: 0s; }
+    .frost-field span:nth-child(2) { left: 14%; width: 7px; height: 7px; animation-duration: 18s; animation-delay: -4s; }
+    .frost-field span:nth-child(3) { left: 22%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: -7s; }
+    .frost-field span:nth-child(4) { left: 31%; width: 6px; height: 6px; animation-duration: 16s; animation-delay: -2s; }
+    .frost-field span:nth-child(5) { left: 10%; width: 5px; height: 5px; animation-duration: 20s; animation-delay: -10s; }
+    .frost-field span:nth-child(6) { left: 27%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -5s; }
+
     .snow-drift {
       position: absolute;
-      bottom: -40px;
+      bottom: -42px;
       left: -10%;
       width: 120%;
-      height: 150px;
+      height: 155px;
       background: linear-gradient(90deg,
-        rgba(255, 255, 255, 0.92) 0%,
-        rgba(240, 249, 255, 0.85) 48%,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(240, 249, 255, 0.86) 48%,
         rgba(254, 249, 195, 0.72) 100%
       );
       border-radius: 65% 35% 0 0 / 45px 25px 0 0;
       filter: blur(2px);
     }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes beamDrift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-12px, 8px) rotate(1.2deg); }
+    }
+
+    @keyframes frostFall {
+      0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(102vh) translateX(18px); opacity: 0; }
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Multi-Color Yarn Weaving & Netting Moat Around Logo */
+    .logo-loom {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .yarn-loom-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .net-mesh {
+      opacity: 0.34;
+      animation: netBreathe 8s ease-in-out infinite;
+      transform-origin: 50px 50px;
+    }
+
+    .yarn-strand {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 44 132;
+      animation: yarnWeave var(--dur, 11s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .yarn-strand.reverse {
+      animation-name: yarnWeaveReverse;
+    }
+
+    .brand-logo {
+      position: relative;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+      animation: logoSettle 6s ease-in-out infinite;
+    }
+
+    .brand-logo-sm {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    @keyframes yarnWeave {
+      0% { stroke-dashoffset: 176; opacity: 0.35; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { stroke-dashoffset: 0; opacity: 0.35; }
+    }
+
+    @keyframes yarnWeaveReverse {
+      0% { stroke-dashoffset: 0; opacity: 0.35; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { stroke-dashoffset: 176; opacity: 0.35; }
+    }
+
+    @keyframes netBreathe {
+      0%, 100% { transform: scale(0.97) rotate(0deg); opacity: 0.26; }
+      50% { transform: scale(1.03) rotate(1.5deg); opacity: 0.44; }
+    }
+
+    @keyframes logoSettle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun-glow, .sun-beam, .frost-field span, .card, .net-mesh, .yarn-strand, .brand-logo {
+        animation: none !important;
+      }
+      .yarn-strand {
+        stroke-dasharray: none;
+        opacity: 0.65;
+      }
+    }
+
     .container {
       max-width: 720px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
     }
+
     .card {
       background: var(--card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
       margin-bottom: 16px;
+      animation: cardRise 0.55s ease-out both;
     }
+
+    /* Top Status Ribbon */
+    .top-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      background: rgba(240, 253, 244, 0.95);
+      border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+
     /* Brand Header */
     .brand-header {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
-      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.30);
+      margin-bottom: 22px;
     }
-    .brand-logo {
-      width: 68px;
-      height: 68px;
-      object-fit: contain;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(203, 213, 225, 0.9);
-      padding: 4px;
-      flex-shrink: 0;
-    }
-    .brand-logo-sm {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(203, 213, 225, 0.9);
-      padding: 4px;
-      flex-shrink: 0;
-    }
+
     .brand-title {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--primary);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
     }
+
     .brand-tagline {
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #0f766e;
+      letter-spacing: 0.1em;
+      color: var(--teal);
       text-transform: uppercase;
-      margin-top: 3px;
+      margin-top: 4px;
     }
+
     .brand-sub {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-top: 2px;
     }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin-bottom: 13px;
+      color: #1e293b;
+      font-size: 0.96rem;
+    }
+
+    /* 3-Pillar Technical Architecture Strip */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+    @media (min-width: 600px) {
+      .pillar-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .pillar-card {
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.95) 0%, rgba(240, 253, 244, 0.78) 100%);
+      border: 1px solid rgba(187, 247, 208, 0.9);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+
+    .pillar-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+
+    .pillar-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      line-height: 1.35;
+    }
+
     /* Correspondence Notice */
     .notice-box {
       background: var(--notice-bg);
       border: 1.5px solid var(--notice-border);
-      border-radius: 12px;
-      padding: 16px;
-      margin: 18px 0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 18px 0 22px;
       font-size: 0.92rem;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.08);
     }
+
     .badge {
       display: inline-block;
       background: #0f172a;
       color: #facc15;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       padding: 3px 8px;
       border-radius: 5px;
       margin-right: 6px;
       vertical-align: middle;
     }
-    h2 {
-      font-size: 1.22rem;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-    p {
-      margin-bottom: 12px;
-      color: #1e293b;
-      font-size: 0.96rem;
-    }
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 20px;
-    }
-    .pill {
-      background: rgba(240, 253, 244, 0.95);
-      color: var(--primary);
-      border: 1px solid #86efac;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
+
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -188,32 +395,40 @@
       font-size: 0.95rem;
       font-weight: 600;
       padding: 12px 20px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: none;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
-    .btn:active { transform: scale(0.99); }
+    .btn:active { transform: scale(0.985); }
+
     .btn-primary {
       background: linear-gradient(135deg, #14532d 0%, #0f766e 100%);
       color: #ffffff;
       width: 100%;
       font-size: 1.04rem;
-      padding: 14px 22px;
-      box-shadow: 0 6px 16px rgba(20, 83, 45, 0.22);
+      padding: 15px 22px;
+      box-shadow: 0 8px 20px rgba(20, 83, 45, 0.24);
+      letter-spacing: 0.01em;
     }
-    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px rgba(20, 83, 45, 0.30);
+    }
+
     .btn-outline {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       color: var(--text);
       border: 1px solid #cbd5e1;
       padding: 8px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .btn-outline:hover { background: #f1f5f9; }
+
     /* Views */
     .view { display: none; }
     .view.active { display: block; }
+
     /* Form & Signatures */
     label {
       display: block;
@@ -272,25 +487,66 @@
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 12px;
+      margin-top: 14px;
       font-weight: 500;
+    }
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <!-- Snow & Piercing Sunlight Atmosphere -->
+  <!-- Ambient Snow & Piercing Sunlight Atmosphere -->
   <div class="scenery-layer" aria-hidden="true">
+    <div class="sun-glow"></div>
     <div class="sun-beam"></div>
+    <div class="frost-field">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
     <div class="snow-drift"></div>
   </div>
 
   <div class="container">
 
-    <!-- PAGE 1: ABOUT & PARTNER ENTRY -->
+    <!-- PAGE 1: CLASSY ABOUT & PARTNER ENTRY -->
     <div id="about-view" class="view active">
       <div class="card">
+        <div class="top-ribbon">
+          <span class="status-dot">Partner &amp; Testing Portal</span>
+          <span>Patent App. IN 202641139652</span>
+        </div>
+
         <div class="brand-header">
-          <img src="logo.jpg" alt="PranaWeave Logo" class="brand-logo" />
+          <!-- Animated Multi-Color Yarn Weaving & Netting Moat Around Logo -->
+          <div class="logo-loom" aria-hidden="true">
+            <svg class="yarn-loom-svg" viewBox="0 0 100 100" fill="none">
+              <!-- Subtle Netted Weave Lattice -->
+              <g class="net-mesh" stroke="#0f766e" stroke-width="0.9">
+                <path d="M18 10 Q50 22 82 10" />
+                <path d="M18 90 Q50 78 82 90" />
+                <path d="M10 18 Q22 50 10 82" />
+                <path d="M90 18 Q78 50 90 82" />
+                <path d="M8 34 C34 26 66 26 92 34" stroke="#4d7c0f" stroke-opacity="0.7" />
+                <path d="M8 66 C34 74 66 74 92 66" stroke="#d97706" stroke-opacity="0.7" />
+                <path d="M34 8 C26 34 26 66 34 92" stroke="#0284c7" stroke-opacity="0.7" />
+                <path d="M66 8 C74 34 74 66 66 92" stroke="#15803d" stroke-opacity="0.7" />
+              </g>
+
+              <!-- Interlacing Multi-Color Yarn Strands -->
+              <path class="yarn-strand" style="--dur: 11s; --delay: 0s;" stroke="#15803d" stroke-width="2.4"
+                d="M14 50 C14 20 34 10 50 10 C70 10 86 24 86 50 C86 76 68 90 48 90 C26 90 14 74 14 50 Z" />
+              <path class="yarn-strand reverse" style="--dur: 13s; --delay: -3s;" stroke="#0d9488" stroke-width="2.2"
+                d="M50 9 C74 9 91 26 91 50 C91 74 74 91 50 91 C26 91 9 74 9 50 C9 26 26 9 50 9 Z" />
+              <path class="yarn-strand" style="--dur: 14s; --delay: -6s;" stroke="#d97706" stroke-width="2.2"
+                d="M12 36 C32 14 68 14 88 36 C96 46 96 54 88 64 C68 86 32 86 12 64 C4 54 4 46 12 36 Z" />
+              <path class="yarn-strand reverse" style="--dur: 15s; --delay: -9s;" stroke="#0284c7" stroke-width="2.1"
+                d="M36 12 C54 4 64 4 74 14 C92 32 92 68 74 86 C64 96 54 96 36 88 C14 78 14 22 36 12 Z" />
+            </svg>
+            <img src="logo.jpg" alt="PranaWeave Logo" class="brand-logo" />
+          </div>
+
           <div>
             <div class="brand-title">PranaWeave</div>
             <div class="brand-tagline">Bio-Adaptive Textile</div>
@@ -306,14 +562,23 @@
           We collaborate with accredited testing laboratories, material scientists, and manufacturing partners for ISO performance validation, biodegradation benchmarking, and technical evaluation.
         </p>
 
-        <div class="pill-row">
-          <span class="pill">Patent App. IN 202641139652</span>
-          <span class="pill">Bio-Adaptive Cellulosic Tech</span>
-          <span class="pill">Chennai, Tamil Nadu</span>
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <div class="pillar-label">Architecture</div>
+            <div class="pillar-value">Helical Micro-Pneumatic Weave</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-label">Validation</div>
+            <div class="pillar-value">ISO &amp; Soil Biodegradation</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-label">Origin &amp; IP</div>
+            <div class="pillar-value">Chennai R&amp;D • Class 24</div>
+          </div>
         </div>
 
         <div class="notice-box">
-          <p id="notice-text" style="margin-bottom: 10px;">
+          <p id="notice-text" style="margin-bottom: 12px;">
             <span class="badge">CORRESPONDENCE NOTICE</span>
             <strong>Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing &amp; Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA &amp; patent scope.</strong>
           </p>
@@ -324,8 +589,9 @@
           Partner with Us &rarr;
         </button>
       </div>
+
       <div class="footer">
-        M/s. PranaWeave &bull; pranaweave.co.in &bull; weave@pranaweave.co.in
+        M/s. PranaWeave &bull; <a href="https://pranaweave.co.in" target="_blank" rel="noopener">pranaweave.co.in</a> &bull; weave@pranaweave.co.in
       </div>
     </div>
 
