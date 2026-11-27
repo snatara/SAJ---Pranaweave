@@ -8,33 +8,80 @@
     :root {
       --primary: #14532d;
       --primary-light: #166534;
-      --accent: #0f766e;
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --gold: #b45309;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --notice-bg: #fefce8;
-      --notice-border: #fde047;
+      --muted: #334155;
+      --card: rgba(255, 255, 255, 0.90);
+      --border: rgba(203, 213, 225, 0.85);
+      --notice-bg: rgba(254, 252, 232, 0.94);
+      --notice-border: #eab308;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 18px 16px 32px;
+      position: relative;
+      overflow-x: hidden;
+      /* Left: crisp cool snow & frost | Right: warm sunlight piercing through */
+      background:
+        radial-gradient(circle at 92% 14%, rgba(255, 244, 184, 0.95) 0%, rgba(253, 224, 71, 0.35) 24%, rgba(255, 255, 255, 0) 52%),
+        linear-gradient(115deg, #e0f2fe 0%, #f0f9ff 36%, #fefce8 72%, #fde68a 100%);
+    }
+    /* Sunlight rays & snow atmosphere overlay */
+    .scenery-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sun-beam {
+      position: absolute;
+      top: -18%;
+      right: -12%;
+      width: 115%;
+      height: 120%;
+      background: repeating-linear-gradient(
+        -38deg,
+        rgba(254, 240, 138, 0.24) 0px,
+        rgba(254, 240, 138, 0.24) 28px,
+        rgba(255, 255, 255, 0) 28px,
+        rgba(255, 255, 255, 0) 74px
+      );
+      mask-image: radial-gradient(ellipse at 88% 18%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.15) 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 88% 18%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.15) 75%);
+    }
+    .snow-drift {
+      position: absolute;
+      bottom: -40px;
+      left: -10%;
+      width: 120%;
+      height: 150px;
+      background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(240, 249, 255, 0.85) 48%,
+        rgba(254, 249, 195, 0.72) 100%
+      );
+      border-radius: 65% 35% 0 0 / 45px 25px 0 0;
+      filter: blur(2px);
     }
     .container {
       max-width: 720px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
     .card {
       background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
       margin-bottom: 16px;
     }
     /* Brand Header */
@@ -43,20 +90,28 @@
       align-items: center;
       gap: 14px;
       padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
       margin-bottom: 20px;
     }
     .brand-title {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.1;
+    }
+    .brand-tagline {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0f766e;
+      text-transform: uppercase;
+      margin-top: 3px;
     }
     .brand-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      font-weight: 500;
+      margin-top: 2px;
     }
     /* Correspondence Notice */
     .notice-box {
@@ -65,7 +120,7 @@
       border-radius: 12px;
       padding: 16px;
       margin: 18px 0;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     .badge {
       display: inline-block;
@@ -80,7 +135,7 @@
       vertical-align: middle;
     }
     h2 {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       color: var(--primary);
       margin-bottom: 10px;
     }
@@ -96,9 +151,9 @@
       margin: 14px 0 20px;
     }
     .pill {
-      background: #f0fdf4;
+      background: rgba(240, 253, 244, 0.95);
       color: var(--primary);
-      border: 1px solid #bbf7d0;
+      border: 1px solid #86efac;
       font-size: 0.8rem;
       font-weight: 600;
       padding: 4px 10px;
@@ -116,18 +171,20 @@
       border-radius: 10px;
       border: none;
       cursor: pointer;
-      transition: 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
+    .btn:active { transform: scale(0.99); }
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, #14532d 0%, #0f766e 100%);
       color: #ffffff;
       width: 100%;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       padding: 14px 22px;
+      box-shadow: 0 6px 16px rgba(20, 83, 45, 0.22);
     }
-    .btn-primary:hover { background: var(--primary-light); }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-outline {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
       color: var(--text);
       border: 1px solid #cbd5e1;
       padding: 8px 14px;
@@ -146,13 +203,14 @@
       margin-bottom: 4px;
       margin-top: 12px;
     }
-    input, textarea {
+    input {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 0.95rem;
       font-family: inherit;
+      background: rgba(255, 255, 255, 0.95);
     }
     .sig-grid {
       display: grid;
@@ -167,7 +225,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 12px;
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.92);
     }
     canvas {
       width: 100%;
@@ -180,7 +238,7 @@
       margin: 8px 0;
     }
     .hash-box {
-      background: #f1f5f9;
+      background: rgba(241, 245, 249, 0.95);
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 10px 12px;
@@ -192,29 +250,42 @@
     }
     .footer {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 14px;
+      margin-top: 12px;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
+  <!-- Snow & Piercing Sunlight Atmosphere -->
+  <div class="scenery-layer" aria-hidden="true">
+    <div class="sun-beam"></div>
+    <div class="snow-drift"></div>
+  </div>
+
   <div class="container">
 
     <!-- PAGE 1: ABOUT & PARTNER ENTRY -->
     <div id="about-view" class="view active">
       <div class="card">
         <div class="brand-header">
-          <!-- Crisp Inline Woven Emblem -->
-          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PranaWeave Emblem">
-            <rect width="64" height="64" rx="14" fill="#14532D"/>
-            <path d="M16 22C24 14 40 14 48 22C40 30 24 30 16 22Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M16 32C24 24 40 24 48 32C40 40 24 40 16 32Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M16 42C24 34 40 34 48 42C40 50 24 50 16 42Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Woven Bio-Adaptive Emblem -->
+          <svg width="64" height="64" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PranaWeave Bio-Adaptive Textile Logo">
+            <rect width="80" height="80" rx="18" fill="#F5F2EB" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="20" y="20" width="40" height="40" rx="6" stroke="#14532D" stroke-width="3.5" fill="none"/>
+            <!-- Diagonal & Interlocking Weave Strands -->
+            <path d="M14 28L52 66" stroke="#4D7C0F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M28 14L66 52" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M66 28L28 66" stroke="#D97706" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M52 14L14 52" stroke="#7DD3FC" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Center Accent Knot -->
+            <circle cx="40" cy="40" r="7" fill="#14532D" stroke="#FDE047" stroke-width="2.5"/>
           </svg>
           <div>
             <div class="brand-title">PranaWeave</div>
-            <div class="brand-sub">Sustainable Bio-Coated Cellulosic Textile Systems</div>
+            <div class="brand-tagline">Bio-Adaptive Textile</div>
+            <div class="brand-sub">Sustainable Bio-Coated Cellulosic Systems</div>
           </div>
         </div>
 
@@ -228,7 +299,7 @@
 
         <div class="pill-row">
           <span class="pill">Patent App. IN 202641139652</span>
-          <span class="pill">Biodegradable Cellulosic Tech</span>
+          <span class="pill">Bio-Adaptive Cellulosic Tech</span>
           <span class="pill">Chennai, Tamil Nadu</span>
         </div>
 
@@ -257,11 +328,14 @@
         </div>
 
         <div class="brand-header">
-          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="64" height="64" rx="14" fill="#14532D"/>
-            <path d="M16 22C24 14 40 14 48 22C40 30 24 30 16 22Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M16 32C24 24 40 24 48 32C40 40 24 40 16 32Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M16 42C24 34 40 34 48 42C40 50 24 50 16 42Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
+          <svg width="50" height="50" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PranaWeave Logo">
+            <rect width="80" height="80" rx="18" fill="#F5F2EB" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="20" y="20" width="40" height="40" rx="6" stroke="#14532D" stroke-width="3.5" fill="none"/>
+            <path d="M14 28L52 66" stroke="#4D7C0F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M28 14L66 52" stroke="#0F766E" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M66 28L28 66" stroke="#D97706" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M52 14L14 52" stroke="#7DD3FC" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="40" cy="40" r="7" fill="#14532D" stroke="#FDE047" stroke-width="2.5"/>
           </svg>
           <div>
             <div class="brand-title" style="font-size: 1.25rem;">Partner &amp; Testing Confidentiality Agreement</div>
@@ -302,7 +376,7 @@
           <span id="hashOutput">Generating digest...</span>
         </div>
 
-        <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <div style="margin-top: 16px;">
           <button type="button" class="btn btn-primary" onclick="window.print()">Save / Print Executed Copy (PDF)</button>
         </div>
       </div>
@@ -331,11 +405,9 @@
       });
     }
 
-    // Set today's date
     const dateInput = document.getElementById('agreementDate');
     dateInput.valueAsDate = new Date();
 
-    // Signature Pads
     function initPad(canvasId) {
       const canvas = document.getElementById(canvasId);
       const ctx = canvas.getContext('2d');
