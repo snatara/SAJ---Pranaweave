@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PranaWeave — Bio-Adaptive Textile &amp; Partner Portal</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-deep: #0c3b1f;
+      --teal: #0f766e;
+      --gold: #b45309;
+      --terracotta: #d96b43;
+      --text: #0f172a;
+      --muted: #334155;
+      --subtle: #475569;
+      /* Sheer semi-golden silk-cotton sandal palette */
+      --silk-cotton:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 251, 235, 0.14) 0px,
+          rgba(255, 251, 235, 0.14) 2px,
+          rgba(235, 206, 155, 0.08) 2px,
+          rgba(235, 206, 155, 0.08) 5px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(254, 243, 199, 0.10) 0px,
+          rgba(254, 243, 199, 0.10) 2px,
+          rgba(217, 179, 124, 0.06) 2px,
+          rgba(217, 179, 124, 0.06) 6px
+        ),
+        linear-gradient(
+          135deg,
+          rgba(247, 232, 200, 0.36) 0%,
+          rgba(253, 243, 214, 0.30) 52%,
+          rgba(238, 212, 162, 0.34) 100%
+        );
+      --silk-border: rgba(230, 198, 138, 0.52);
+      --notice-bg: rgba(254, 246, 205, 0.44);
+      --notice-border: rgba(180, 130, 50, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      color: var(--text);
+      line-height: 1.62;
+      min-height: 100vh;
+      padding: 16px 14px 36px;
+      position: relative;
+      overflow-x: hidden;
+      /* Crisp frost on left -> warm sunlight on right */
+      background:
+        radial-gradient(circle at 90% 10%, rgba(254, 240, 138, 0.92) 0%, rgba(251, 191, 36, 0.34) 28%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(circle at 12% 18%, rgba(186, 230, 253, 0.85) 0%, rgba(224, 242, 254, 0.35) 38%, rgba(255, 255, 255, 0) 65%),
+        linear-gradient(120deg, #bae6fd 0%, #e0f2fe 34%, #fef9c3 72%, #fde047 100%);
+    }
+
+    /* Ambient Snow-to-Sunlight Scenery */
+    .scenery-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sun-glow {
+      position: absolute;
+      top: -10%;
+      right: -12%;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.72) 0%, rgba(250, 204, 21, 0.22) 48%, rgba(255, 255, 255, 0) 75%);
+      animation: sunPulse 9s ease-in-out infinite;
+    }
+
+    .sun-beam {
+      position: absolute;
+      top: -16%;
+      right: -14%;
+      width: 120%;
+      height: 120%;
+      background: repeating-linear-gradient(
+        -38deg,
+        rgba(255, 251, 235, 0.36) 0px,
+        rgba(255, 251, 235, 0.36) 24px,
+        rgba(255, 255, 255, 0) 24px,
+        rgba(255, 255, 255, 0) 72px
+      );
+      mask-image: radial-gradient(ellipse at 86% 18%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.14) 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 86% 18%, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.14) 75%);
+      animation: beamDrift 12s ease-in-out infinite alternate;
+    }
+
+    /* Delicate Drifting Frost Motes (Left Side) */
+    .frost-field span {
+      position: absolute;
+      top: -12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 9px rgba(125, 211, 252, 0.95);
+      animation: frostFall linear infinite;
+    }
+    .frost-field span:nth-child(1) { left: 5%;  width: 5px; height: 5px; animation-duration: 14s; animation-delay: 0s; }
+    .frost-field span:nth-child(2) { left: 13%; width: 7px; height: 7px; animation-duration: 18s; animation-delay: -4s; }
+    .frost-field span:nth-child(3) { left: 21%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: -7s; }
+    .frost-field span:nth-child(4) { left: 29%; width: 6px; height: 6px; animation-duration: 16s; animation-delay: -2s; }
+    .frost-field span:nth-child(5) { left: 9%;  width: 5px; height: 5px; animation-duration: 20s; animation-delay: -10s; }
+    .frost-field span:nth-child(6) { left: 25%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -5s; }
+
+    .snow-drift {
+      position: absolute;
+      bottom: -44px;
+      left: -10%;
+      width: 120%;
+      height: 150px;
+      background: linear-gradient(90deg,
+        rgba(240, 249, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.78) 46%,
+        rgba(254, 249, 195, 0.65) 100%
+      );
+      border-radius: 65% 35% 0 0 / 45px 25px 0 0;
+      filter: blur(1.5px);
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes beamDrift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-12px, 8px) rotate(1.2deg); }
+    }
+
+    @keyframes frostFall {
+      0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+      15% { opacity: 0.92; }
+      85% { opacity: 0.82; }
+      100% { transform: translateY(102vh) translateX(18px); opacity: 0; }
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dynamic Color-Merged Fiber & Netting Loom Around Logo */
+    .logo-loom {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .yarn-loom-svg {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .net-mesh {
+      opacity: 0.48;
+      animation: netBreathe 7s ease-in-out infinite;
+      transform-origin: 50px 50px;
+    }
+
+    /* Thick & Fine Twisted Fibers Merging Outward from Logo Perimeter */
+    .yarn-strand {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 52 148;
+      animation: yarnWeave var(--dur, 9.5s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .yarn-strand.reverse {
+      animation-name: yarnWeaveReverse;
+    }
+
+    .fiber-filament {
+      stroke-linecap: round;
+      stroke-dasharray: 26 94;
+      animation: filamentPulse var(--dur, 6.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .weave-stipple {
+      animation: stippleShimmer 3.4s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .brand-logo {
+      position: relative;
+      z-index: 2;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      border-radius: 15px;
+      background: rgba(255, 252, 242, 0.90);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      padding: 4px;
+      box-shadow:
+        0 4px 12px rgba(45, 106, 79, 0.14),
+        0 0 0 2px rgba(255, 251, 235, 0.55);
+      animation: logoSettle 5.5s ease-in-out infinite;
+    }
+
+    .brand-logo-sm {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(255, 252, 242, 0.90);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    @keyframes yarnWeave {
+      0% { stroke-dashoffset: 200; opacity: 0.32; }
+      18% { opacity: 0.96; }
+      82% { opacity: 0.96; }
+      100% { stroke-dashoffset: 0; opacity: 0.32; }
+    }
+
+    @keyframes yarnWeaveReverse {
+      0% { stroke-dashoffset: 0; opacity: 0.32; }
+      18% { opacity: 0.96; }
+      82% { opacity: 0.96; }
+      100% { stroke-dashoffset: 200; opacity: 0.32; }
+    }
+
+    @keyframes filamentPulse {
+      0% { stroke-dashoffset: 120; opacity: 0.25; }
+      50% { opacity: 0.92; }
+      100% { stroke-dashoffset: 0; opacity: 0.25; }
+    }
+
+    @keyframes stippleShimmer {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    @keyframes netBreathe {
+      0%, 100% { transform: scale(0.97) rotate(0deg); opacity: 0.36; }
+      50% { transform: scale(1.04) rotate(1.8deg); opacity: 0.58; }
+    }
+
+    @keyframes logoSettle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    /* Kinetic Woven Sheen on Brand Title */
+    .brand-title {
+      font-size: clamp(1.42rem, 5.4vw, 1.82rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0;
+      background: linear-gradient(
+        105deg,
+        #14532d 0%,
+        #2d6a4f 28%,
+        #d4a359 46%,
+        #0f766e 64%,
+        #d96b43 82%,
+        #14532d 100%
+      );
+      background-size: 240% auto;
+      color: #14532d;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleWeaveFlow 7s linear infinite;
+    }
+
+    @keyframes titleWeaveFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun-glow, .sun-beam, .frost-field span, .card, .net-mesh,
+      .yarn-strand, .fiber-filament, .weave-stipple, .brand-logo, .brand-title {
+        animation: none !important;
+      }
+      .yarn-strand, .fiber-filament {
+        stroke-dasharray: none;
+        opacity: 0.72;
+      }
+      .brand-title {
+        -webkit-text-fill-color: #14532d;
+      }
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Thin, Sheer Semi-Golden Silk-Cotton Card */
+    .card {
+      background: var(--silk-cotton);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid var(--silk-border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 4px 16px rgba(146, 106, 36, 0.06);
+      margin-bottom: 14px;
+      animation: cardRise 0.5s ease-out both;
+    }
+    @media (min-width: 600px) {
+      .card { padding: 24px 22px; }
+    }
+
+    /* Top Status Ribbon */
+    .top-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(180, 130, 50, 0.22);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      background: rgba(255, 252, 242, 0.48);
+      border: 1px solid rgba(20, 83, 45, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+
+    /* Brand Header with Clean Aligned Vertical Stack */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(180, 130, 50, 0.24);
+      margin-bottom: 18px;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .brand-tagline {
+      font-size: clamp(0.65rem, 2.55vw, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      text-transform: uppercase;
+      line-height: 1.2;
+      white-space: nowrap;
+      margin-top: 5px;
+    }
+
+    .brand-sub {
+      font-size: clamp(0.76rem, 2.9vw, 0.86rem);
+      color: var(--muted);
+      line-height: 1.32;
+      margin-top: 4px;
+    }
+
+    h2 {
+      font-size: 1.18rem;
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    /* 3-Pillar Technical Architecture Strip */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    @media (min-width: 600px) {
+      .pillar-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .pillar-card {
+      background: rgba(255, 250, 232, 0.36);
+      border: 1px solid rgba(224, 190, 128, 0.48);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .pillar-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+
+    .pillar-value {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      line-height: 1.32;
+    }
+
+    /* Correspondence Notice */
+    .notice-box {
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      margin: 16px 0 20px;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #facc15;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #14532d 0%, #0f766e 100%);
+      color: #ffffff;
+      width: 100%;
+      font-size: 1.02rem;
+      padding: 14px 20px;
+      box-shadow: 0 5px 14px rgba(20, 83, 45, 0.20);
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 7px 18px rgba(20, 83, 45, 0.26);
+    }
+
+    .btn-outline {
+      background: rgba(255, 252, 242, 0.56);
+      color: var(--text);
+      border: 1px solid rgba(15, 23, 42, 0.20);
+      padding: 8px 14px;
+      font-size: 0.84rem;
+    }
+    .btn-outline:hover { background: rgba(255, 253, 246, 0.82); }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Form & Signatures */
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(180, 130, 50, 0.34);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: rgba(255, 252, 242, 0.65);
+    }
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 600px) {
+      .sig-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .sig-box {
+      border: 1px solid rgba(224, 190, 128, 0.50);
+      border-radius: 10px;
+      padding: 12px;
+      background: rgba(255, 250, 232, 0.38);
+    }
+    canvas {
+      width: 100%;
+      height: 130px;
+      background: rgba(255, 253, 246, 0.82);
+      border: 1px dashed rgba(180, 130, 50, 0.55);
+      border-radius: 8px;
+      touch-action: none;
+      display: block;
+      margin: 8px 0;
+    }
+    .hash-box {
+      background: rgba(255, 250, 232, 0.45);
+      border: 1px solid rgba(180, 130, 50, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: #334155;
+      margin-top: 14px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 12px;
+      font-weight: 500;
+    }
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Snow & Piercing Sunlight Atmosphere -->
+  <div class="scenery-layer" aria-hidden="true">
+    <div class="sun-glow"></div>
+    <div class="sun-beam"></div>
+    <div class="frost-field">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="snow-drift"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- PAGE 1: CLASSY ABOUT & PARTNER ENTRY -->
+    <div id="about-view" class="view active">
+      <div class="card">
+        <div class="top-ribbon">
+          <span class="status-dot">Partner &amp; Testing Portal</span>
+          <span>Patent App. IN 202641139652</span>
+        </div>
+
+        <div class="brand-header">
+          <!-- Color-Merged Dynamic Fiber & Netting Loom Around Logo -->
+          <div class="logo-loom" aria-hidden="true">
+            <svg class="yarn-loom-svg" viewBox="0 0 100 100" fill="none">
+              <defs>
+                <linearGradient id="pwSageGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2d6a4f" />
+                  <stop offset="50%" stop-color="#52b788" />
+                  <stop offset="100%" stop-color="#d4a359" />
+                </linearGradient>
+                <linearGradient id="pwTealSky" x1="100" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3a86a8" />
+                  <stop offset="50%" stop-color="#64b5c8" />
+                  <stop offset="100%" stop-color="#1b4332" />
+                </linearGradient>
+                <linearGradient id="pwAmberTerra" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#d4a359" />
+                  <stop offset="55%" stop-color="#d96b43" />
+                  <stop offset="100%" stop-color="#40916c" />
+                </linearGradient>
+              </defs>
+
+              <!-- Netted Weave Projection Lattice Matched to Logo Tones -->
+              <g class="net-mesh" stroke="#2d6a4f" stroke-width="0.9">
+                <path d="M16 10 Q50 22 84 10" />
+                <path d="M16 90 Q50 78 84 90" />
+                <path d="M10 16 Q22 50 10 84" />
+                <path d="M90 16 Q78 50 90 84" />
+                <path d="M6 34 C34 25 66 25 94 34" stroke="#52b788" stroke-opacity="0.75" />
+                <path d="M6 66 C34 75 66 75 94 66" stroke="#d4a359" stroke-opacity="0.75" />
+                <path d="M34 6 C25 34 25 66 34 94" stroke="#3a86a8" stroke-opacity="0.75" />
+                <path d="M66 6 C75 34 75 66 66 94" stroke="#d96b43" stroke-opacity="0.72" />
+              </g>
+
+              <!-- Thick Interlacing Fibers Merging with Logo Perimeter -->
+              <path class="yarn-strand" style="--dur: 9.5s; --delay: 0s;" stroke="url(#pwSageGold)" stroke-width="2.7"
+                d="M12 50 C12 19 33 9 50 9 C71 9 88 23 88 50 C88 77 69 91 48 91 C25 91 12 75 12 50 Z" />
+              <path class="yarn-strand reverse" style="--dur: 11s; --delay: -2.5s;" stroke="url(#pwTealSky)" stroke-width="2.5"
+                d="M50 8 C75 8 92 25 92 50 C92 75 75 92 50 92 C25 92 8 75 8 50 C8 25 25 8 50 8 Z" />
+              <path class="yarn-strand" style="--dur: 12s; --delay: -5s;" stroke="url(#pwAmberTerra)" stroke-width="2.4"
+                d="M11 35 C31 13 69 13 89 35 C97 45 97 55 89 65 C69 87 31 87 11 65 C3 55 3 45 11 35 Z" />
+              <path class="yarn-strand reverse" style="--dur: 13s; --delay: -7.5s;" stroke="#64b5c8" stroke-width="2.2"
+                d="M35 11 C54 3 65 3 75 13 C93 31 93 69 75 87 C65 97 54 97 35 89 C13 79 13 21 35 11 Z" />
+
+              <!-- Fine Unwinding Fiber Filaments (Echoing Twisted Loop Ends) -->
+              <path class="fiber-filament" style="--dur: 6.2s; --delay: -1s;" stroke="#40916c" stroke-width="1.35"
+                d="M22 14 C10 6 4 16 14 26" />
+              <path class="fiber-filament" style="--dur: 6.8s; --delay: -2.4s;" stroke="#d4a359" stroke-width="1.35"
+                d="M78 14 C90 6 96 16 86 26" />
+              <path class="fiber-filament" style="--dur: 6.4s; --delay: -3.6s;" stroke="#3a86a8" stroke-width="1.35"
+                d="M22 86 C10 94 4 84 14 74" />
+              <path class="fiber-filament" style="--dur: 7.0s; --delay: -4.8s;" stroke="#d96b43" stroke-width="1.35"
+                d="M78 86 C90 94 96 84 86 74" />
+
+              <!-- Stippled Weave Nodes -->
+              <g fill="#2d6a4f">
+                <circle class="weave-stipple" style="--delay: 0s;" cx="50" cy="5" r="1.5" />
+                <circle class="weave-stipple" style="--delay: 0.8s;" cx="95" cy="50" r="1.5" fill="#d4a359" />
+                <circle class="weave-stipple" style="--delay: 1.6s;" cx="50" cy="95" r="1.5" fill="#3a86a8" />
+                <circle class="weave-stipple" style="--delay: 2.4s;" cx="5" cy="50" r="1.5" fill="#d96b43" />
+              </g>
+            </svg>
+            <img src="logo.jpg" alt="PranaWeave Logo" class="brand-logo" />
+          </div>
+
+          <div class="brand-meta">
+            <div class="brand-title">PranaWeave</div>
+            <div class="brand-tagline">Bio-Adaptive Textile</div>
+            <div class="brand-sub">Sustainable Bio-Coated Cellulosic Systems</div>
+          </div>
+        </div>
+
+        <h2>About PranaWeave</h2>
+        <p>
+          <strong>PranaWeave</strong> develops next-generation biodegradable, bio-coated cellulosic garment systems engineered with helical micro-pneumatic architecture for breathable thermal regulation and circular material performance (Patent App. <strong>IN 202641139652</strong>).
+        </p>
+        <p>
+          We collaborate with accredited testing laboratories, material scientists, and manufacturing partners for ISO performance validation, biodegradation benchmarking, and technical evaluation.
+        </p>
+
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <div class="pillar-label">Architecture</div>
+            <div class="pillar-value">Helical Micro-Pneumatic Weave</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-label">Validation</div>
+            <div class="pillar-value">ISO &amp; Soil Biodegradation</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-label">Origin &amp; IP</div>
+            <div class="pillar-value">Chennai R&amp;D • Class 24</div>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <p id="notice-text" style="margin-bottom: 12px;">
+            <span class="badge">CORRESPONDENCE NOTICE</span>
+            <strong>Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing &amp; Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA &amp; patent scope.</strong>
+          </p>
+          <button type="button" class="btn btn-outline" onclick="copyNotice(this)">Copy Notice</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
+          Partner with Us &rarr;
+        </button>
+      </div>
+
+      <div class="footer">
+        M/s. PranaWeave &bull; <a href="https://pranaweave.co.in" target="_blank" rel="noopener">pranaweave.co.in</a> &bull; weave@pranaweave.co.in
+      </div>
+    </div>
+
+    <!-- PAGE 2: NDA & PARTNER EXECUTION PORTAL -->
+    <div id="partner-view" class="view">
+      <div class="card">
+        <div style="margin-bottom: 14px;">
+          <button type="button" class="btn btn-outline" onclick="showView('about-view')">&larr; Back to About</button>
+        </div>
+
+        <div class="brand-header">
+          <img src="logo.jpg" alt="PranaWeave Logo" class="brand-logo-sm" />
+          <div class="brand-meta">
+            <div class="brand-title" style="font-size: 1.25rem;">Partner &amp; Testing Confidentiality Agreement</div>
+            <div class="brand-sub">M/s. PranaWeave &bull; Patent App. IN 202641139652</div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          Both parties agree to hold all technical specifications, textile samples, formulations, test protocols, and proprietary data exchanged in connection with <strong>M/s. PranaWeave</strong> and <strong>Patent App. IN 202641139652</strong> in strict confidence, using such information solely for authorized testing, evaluation, or partnership discussions.
+        </p>
+
+        <label for="partnerOrg">Partner / Laboratory Organization Name</label>
+        <input type="text" id="partnerOrg" placeholder="e.g., SAJ Testing Laboratory" oninput="updateHash()" />
+
+        <label for="partnerRep">Authorized Signatory Name &amp; Designation</label>
+        <input type="text" id="partnerRep" placeholder="e.g., Dr. A. Kumar, Lab Director" oninput="updateHash()" />
+
+        <label for="agreementDate">Execution Date</label>
+        <input type="date" id="agreementDate" oninput="updateHash()" />
+
+        <div class="sig-grid">
+          <div class="sig-box">
+            <strong style="font-size: 0.88rem;">For M/s. PranaWeave</strong>
+            <div style="font-size: 0.78rem; color: var(--muted);">Natarajan Subramanian</div>
+            <canvas id="sig1"></canvas>
+            <button type="button" class="btn btn-outline" onclick="clearCanvas('sig1')">Clear</button>
+          </div>
+          <div class="sig-box">
+            <strong style="font-size: 0.88rem;">For Partner / Laboratory</strong>
+            <div style="font-size: 0.78rem; color: var(--muted);">Authorized Representative</div>
+            <canvas id="sig2"></canvas>
+            <button type="button" class="btn btn-outline" onclick="clearCanvas('sig2')">Clear</button>
+          </div>
+        </div>
+
+        <div class="hash-box">
+          <strong>SHA-256 Document Integrity Digest:</strong><br/>
+          <span id="hashOutput">Generating digest...</span>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button type="button" class="btn btn-primary" onclick="window.print()">Save / Print Executed Copy (PDF)</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const pads = {};
+
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(id) || document.getElementById('about-view');
+      if (target) target.classList.add('active');
+
+      if (target && target.id === 'partner-view') {
+        if (window.location.hash !== '#partner') {
+          window.location.hash = 'partner';
+        }
+      } else if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (target && target.id === 'partner-view') {
+        requestAnimationFrame(() => {
+          if (pads.sig1) pads.sig1.resize();
+          if (pads.sig2) pads.sig2.resize();
+          updateHash();
+        });
+      }
+    }
+
+    function syncRouteFromHash() {
+      if (window.location.hash === '#partner') {
+        showView('partner-view');
+      } else {
+        showView('about-view');
+        updateHash();
+      }
+    }
+
+    function copyNotice(btn) {
+      const text = "CORRESPONDENCE NOTICE: Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing & Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA & patent scope.";
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = orig, 1800);
+      });
+    }
+
+    const dateInput = document.getElementById('agreementDate');
+    if (dateInput) dateInput.valueAsDate = new Date();
+
+    function initPad(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      function resize() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = Math.round(rect.width * ratio);
+          canvas.height = Math.round(rect.height * ratio);
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#0f172a';
+        }
+      }
+
+      pads[canvasId] = { resize };
+      window.addEventListener('resize', resize);
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches && e.touches[0];
+        const clientX = touch ? touch.clientX : e.clientX;
+        const clientY = touch ? touch.clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function start(e) {
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        e.preventDefault();
+      }
+      function move(e) {
+        if (!drawing) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        e.preventDefault();
+      }
+      function end() {
+        if (drawing) {
+          drawing = false;
+          updateHash();
+        }
+      }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function clearCanvas(id) {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      updateHash();
+    }
+
+    async function updateHash() {
+      const out = document.getElementById('hashOutput');
+      if (!out) return;
+      try {
+        const payload = [
+          "PranaWeave|IN202641139652",
+          document.getElementById('partnerOrg').value,
+          document.getElementById('partnerRep').value,
+          document.getElementById('agreementDate').value,
+          document.getElementById('sig1').toDataURL().length,
+          document.getElementById('sig2').toDataURL().length
+        ].join("|");
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        out.textContent = hex;
+      } catch (e) {
+        out.textContent = "Digest ready upon execution";
+      }
+    }
+
+    initPad('sig1');
+    initPad('sig2');
+    window.addEventListener('hashchange', syncRouteFromHash);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncRouteFromHash);
+    } else {
+      syncRouteFromHash();
+    }
+  </script>
+</body>
+</html>
