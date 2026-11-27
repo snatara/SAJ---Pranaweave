@@ -1,86 +1,421 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Viewport configuration for responsive layout across mobile, tablet, and desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PranaWeave — SAJ Lab NDA & Code of Conduct (V2) Digital Execution</title>
-
-  <!-- Load Tailwind CSS for layout and utility styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load Inter font for clean, high-contrast readability -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <title>PranaWeave — Partner & Testing Collaboration Portal</title>
   <style>
-    /* Base typography and smooth rendering */
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --notice-bg: #fefce8;
+      --notice-border: #fde047;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
     }
-
-    /* Signature canvas styling with touch-action prevented during drawing */
-    .sig-pad {
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+    }
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    /* Correspondence Notice */
+    .notice-box {
+      background: var(--notice-bg);
+      border: 1.5px solid var(--notice-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #facc15;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    p {
+      margin-bottom: 12px;
+      color: #1e293b;
+      font-size: 0.96rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .pill {
+      background: #f0fdf4;
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      font-size: 1.02rem;
+      padding: 14px 22px;
+    }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+    /* Form & Signatures */
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 600px) {
+      .sig-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .sig-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    canvas {
+      width: 100%;
+      height: 130px;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
       touch-action: none;
-      cursor: crosshair;
-      background-color: #ffffff;
+      display: block;
+      margin: 8px 0;
     }
-
-    /* Print / PDF styling to present a crisp agreement & execution record */
-    @media print {
-      body {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-break-inside-avoid {
-        break-inside: avoid;
-      }
-      .shadow-sm, .shadow-md, .shadow-lg {
-        box-shadow: none !important;
-      }
+    .hash-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: #334155;
+      margin-top: 14px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body>
+  <div class="container">
 
-  <!-- Top Compact & Bold Correspondence Disclosure Banner -->
-  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto max-w-5xl px-4 py-3 sm:px-6">
-      <div class="flex flex-col gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-slate-900 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs leading-snug sm:text-sm">
-          <span class="inline-block rounded bg-slate-900 px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mr-1.5">
-            Correspondence Notice
-          </span>
-          <strong class="font-extrabold text-slate-950">
-            Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing & Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA & patent scope.
-          </strong>
+    <!-- PAGE 1: ABOUT & PARTNER ENTRY -->
+    <div id="about-view" class="view active">
+      <div class="card">
+        <div class="brand-header">
+          <!-- Crisp Inline Woven Emblem -->
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PranaWeave Emblem">
+            <rect width="64" height="64" rx="14" fill="#14532D"/>
+            <path d="M16 22C24 14 40 14 48 22C40 30 24 30 16 22Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M16 32C24 24 40 24 48 32C40 40 24 40 16 32Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M16 42C24 34 40 34 48 42C40 50 24 50 16 42Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="brand-title">PranaWeave</div>
+            <div class="brand-sub">Sustainable Bio-Coated Cellulosic Textile Systems</div>
+          </div>
+        </div>
+
+        <h2>About PranaWeave</h2>
+        <p>
+          <strong>PranaWeave</strong> develops next-generation biodegradable, bio-coated cellulosic garment systems engineered with helical micro-pneumatic architecture for breathable thermal regulation and circular material performance (Patent App. <strong>IN 202641139652</strong>).
         </p>
-        <button
-          type="button"
-          id="copyNoticeBtn"
-          onclick="copyDisclosureNotice()"
-          class="no-print shrink-0 self-start rounded-lg border border-amber-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 transition hover:bg-amber-100 active:scale-[0.99] sm:self-center"
-        >
-          Copy Notice
+        <p>
+          We collaborate with accredited testing laboratories, material scientists, and manufacturing partners for ISO performance validation, biodegradation benchmarking, and technical evaluation.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Patent App. IN 202641139652</span>
+          <span class="pill">Biodegradable Cellulosic Tech</span>
+          <span class="pill">Chennai, Tamil Nadu</span>
+        </div>
+
+        <div class="notice-box">
+          <p id="notice-text" style="margin-bottom: 10px;">
+            <span class="badge">CORRESPONDENCE NOTICE</span>
+            <strong>Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing &amp; Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA &amp; patent scope.</strong>
+          </p>
+          <button type="button" class="btn btn-outline" onclick="copyNotice(this)">Copy Notice</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
+          Partner with Us &rarr;
         </button>
       </div>
+      <div class="footer">
+        M/s. PranaWeave &bull; pranaweave.co.in &bull; weave@pranaweave.co.in
+      </div>
     </div>
-  </header>
 
-  <!-- Main Document & Execution Container -->
-  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 space-y-6">
+    <!-- PAGE 2: NDA & PARTNER EXECUTION PORTAL -->
+    <div id="partner-view" class="view">
+      <div class="card">
+        <div style="margin-bottom: 14px;">
+          <button type="button" class="btn btn-outline" onclick="showView('about-view')">&larr; Back to About</button>
+        </div>
 
-    <!-- Official PranaWeave Brand & Signatory Letterhead Banner -->
-    <section class="print-break-inside-avoid rounded-2xl border border-stone-200 bg-[#faf9f5] p-5 shadow-sm sm:p-6">
-      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <!-- Left: Woven Emblem + PranaWeave Wordmark -->
-        <div class="flex items-center gap-4 sm:border-r sm:border-stone-300 sm:pr-6">
-          <img
-            src="data:image/png;base64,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数量,type:STRING},title:{description:The title of the file. If the file is auto-converted to a Workspace format, the API typically strips recognizable file extensions from the title (e.g., '.rtf', '.doc', '.xls', '.csv', '.pdf', '.html', '.png', '.txt'), but it retains certain exceptions (like '.md'). For files that are not auto-converted (e.g., text/xml, application/json, audio/mpeg), extensions are strictly retained in the title.,type:STRING}},required:[mime_type],type:OBJECT},response:{description:Response describing the created file.,properties:{id:{description:The id of the created file.,type:STRING},tag:{description:The file tag. Output the entire string value verbatim on a new line by itself without modifying, stripping enclosing characters, or reformatting to render a clickable file chip.,type:STRING},title:{description:The title of the created file.,type:STRING},viewUrl:{description:URL of the file that was created.,type:STRING}},title:CreateFileResponse,type:OBJECT},toolAnnotations:{destructiveHint:false,idempotentHint:false,openWorldHint:false,readOnlyHint:false,title:create_file : [Launch State: LAUNCH_STATE_DEVELOPMENT, Input Data Access Level: DATA_ACCESS_LEVEL_CONFIDENTIAL, Output Data Access Level: DATA_ACCESS_LEVEL_CONFIDENTIAL]}}
-            
+        <div class="brand-header">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="14" fill="#14532D"/>
+            <path d="M16 22C24 14 40 14 48 22C40 30 24 30 16 22Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M16 32C24 24 40 24 48 32C40 40 24 40 16 32Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M16 42C24 34 40 34 48 42C40 50 24 50 16 42Z" stroke="#86EFAC" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="brand-title" style="font-size: 1.25rem;">Partner &amp; Testing Confidentiality Agreement</div>
+            <div class="brand-sub">M/s. PranaWeave &bull; Patent App. IN 202641139652</div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          Both parties agree to hold all technical specifications, textile samples, formulations, test protocols, and proprietary data exchanged in connection with <strong>M/s. PranaWeave</strong> and <strong>Patent App. IN 202641139652</strong> in strict confidence, using such information solely for authorized testing, evaluation, or partnership discussions.
+        </p>
+
+        <label for="partnerOrg">Partner / Laboratory Organization Name</label>
+        <input type="text" id="partnerOrg" placeholder="e.g., SAJ Testing Laboratory" oninput="updateHash()" />
+
+        <label for="partnerRep">Authorized Signatory Name &amp; Designation</label>
+        <input type="text" id="partnerRep" placeholder="e.g., Dr. A. Kumar, Lab Director" oninput="updateHash()" />
+
+        <label for="agreementDate">Execution Date</label>
+        <input type="date" id="agreementDate" oninput="updateHash()" />
+
+        <div class="sig-grid">
+          <div class="sig-box">
+            <strong style="font-size: 0.88rem;">For M/s. PranaWeave</strong>
+            <div style="font-size: 0.78rem; color: var(--muted);">Natarajan Subramanian</div>
+            <canvas id="sig1"></canvas>
+            <button type="button" class="btn btn-outline" onclick="clearCanvas('sig1')">Clear</button>
+          </div>
+          <div class="sig-box">
+            <strong style="font-size: 0.88rem;">For Partner / Laboratory</strong>
+            <div style="font-size: 0.78rem; color: var(--muted);">Authorized Representative</div>
+            <canvas id="sig2"></canvas>
+            <button type="button" class="btn btn-outline" onclick="clearCanvas('sig2')">Clear</button>
+          </div>
+        </div>
+
+        <div class="hash-box">
+          <strong>SHA-256 Document Integrity Digest:</strong><br/>
+          <span id="hashOutput">Generating digest...</span>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" onclick="window.print()">Save / Print Executed Copy (PDF)</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.location.hash = (id === 'partner-view') ? 'partner' : '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (window.location.hash === '#partner') {
+      showView('partner-view');
+    }
+
+    function copyNotice(btn) {
+      const text = "CORRESPONDENCE NOTICE: Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing & Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA & patent scope.";
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = orig, 1800);
+      });
+    }
+
+    // Set today's date
+    const dateInput = document.getElementById('agreementDate');
+    dateInput.valueAsDate = new Date();
+
+    // Signature Pads
+    function initPad(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      function resize() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0) {
+          canvas.width = rect.width * ratio;
+          canvas.height = rect.height * ratio;
+          ctx.scale(ratio, ratio);
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#0f172a';
+        }
+      }
+      window.addEventListener('resize', resize);
+      setTimeout(resize, 100);
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function start(e) {
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        e.preventDefault();
+      }
+      function move(e) {
+        if (!drawing) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        e.preventDefault();
+      }
+      function end() {
+        if (drawing) {
+          drawing = false;
+          updateHash();
+        }
+      }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function clearCanvas(id) {
+      const c = document.getElementById(id);
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      updateHash();
+    }
+
+    async function updateHash() {
+      const payload = [
+        "PranaWeave|IN202641139652",
+        document.getElementById('partnerOrg').value,
+        document.getElementById('partnerRep').value,
+        document.getElementById('agreementDate').value,
+        document.getElementById('sig1').toDataURL().length,
+        document.getElementById('sig2').toDataURL().length
+      ].join("|");
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      document.getElementById('hashOutput').textContent = hex;
+    }
+
+    initPad('sig1');
+    initPad('sig2');
+    updateHash();
+  </script>
+</body>
+</html>
