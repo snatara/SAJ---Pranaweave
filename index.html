@@ -3,18 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PranaWeave — Bio-Adaptive Textile &amp; Partner Portal</title>
+  <title>PranaWeave - Bio-Adaptive Textile and Partner Portal</title>
   <style>
     :root {
       --primary: #14532d;
       --primary-deep: #0c3b1f;
       --teal: #0f766e;
-      --gold: #b45309;
-      --terracotta: #d96b43;
       --text: #0f172a;
       --muted: #334155;
       --subtle: #475569;
-      /* Sheer semi-golden silk-cotton sandal palette */
       --silk-cotton:
         repeating-linear-gradient(
           90deg,
@@ -51,14 +48,12 @@
       padding: 16px 14px 36px;
       position: relative;
       overflow-x: hidden;
-      /* Crisp frost on left -> warm sunlight on right */
       background:
         radial-gradient(circle at 90% 10%, rgba(254, 240, 138, 0.92) 0%, rgba(251, 191, 36, 0.34) 28%, rgba(255, 255, 255, 0) 58%),
         radial-gradient(circle at 12% 18%, rgba(186, 230, 253, 0.85) 0%, rgba(224, 242, 254, 0.35) 38%, rgba(255, 255, 255, 0) 65%),
         linear-gradient(120deg, #bae6fd 0%, #e0f2fe 34%, #fef9c3 72%, #fde047 100%);
     }
 
-    /* Ambient Snow-to-Sunlight Scenery */
     .scenery-layer {
       position: fixed;
       inset: 0;
@@ -96,7 +91,6 @@
       animation: beamDrift 12s ease-in-out infinite alternate;
     }
 
-    /* Delicate Drifting Frost Motes (Left Side) */
     .frost-field span {
       position: absolute;
       top: -12px;
@@ -107,11 +101,11 @@
       box-shadow: 0 0 9px rgba(125, 211, 252, 0.95);
       animation: frostFall linear infinite;
     }
-    .frost-field span:nth-child(1) { left: 5%;  width: 5px; height: 5px; animation-duration: 14s; animation-delay: 0s; }
+    .frost-field span:nth-child(1) { left: 5%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: 0s; }
     .frost-field span:nth-child(2) { left: 13%; width: 7px; height: 7px; animation-duration: 18s; animation-delay: -4s; }
     .frost-field span:nth-child(3) { left: 21%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: -7s; }
     .frost-field span:nth-child(4) { left: 29%; width: 6px; height: 6px; animation-duration: 16s; animation-delay: -2s; }
-    .frost-field span:nth-child(5) { left: 9%;  width: 5px; height: 5px; animation-duration: 20s; animation-delay: -10s; }
+    .frost-field span:nth-child(5) { left: 9%; width: 5px; height: 5px; animation-duration: 20s; animation-delay: -10s; }
     .frost-field span:nth-child(6) { left: 25%; width: 4px; height: 4px; animation-duration: 15s; animation-delay: -5s; }
 
     .snow-drift {
@@ -120,7 +114,8 @@
       left: -10%;
       width: 120%;
       height: 150px;
-      background: linear-gradient(90deg,
+      background: linear-gradient(
+        90deg,
         rgba(240, 249, 255, 0.92) 0%,
         rgba(255, 255, 255, 0.78) 46%,
         rgba(254, 249, 195, 0.65) 100%
@@ -151,7 +146,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Dynamic Color-Merged Fiber & Netting Loom Around Logo */
     .logo-loom {
       position: relative;
       width: 102px;
@@ -176,7 +170,6 @@
       transform-origin: 50px 50px;
     }
 
-    /* Thick & Fine Twisted Fibers Merging Outward from Logo Perimeter */
     .yarn-strand {
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -185,9 +178,7 @@
       animation-delay: var(--delay, 0s);
     }
 
-    .yarn-strand.reverse {
-      animation-name: yarnWeaveReverse;
-    }
+    .yarn-strand.reverse { animation-name: yarnWeaveReverse; }
 
     .fiber-filament {
       stroke-linecap: round;
@@ -211,9 +202,7 @@
       background: rgba(255, 252, 242, 0.90);
       border: 1px solid rgba(212, 163, 89, 0.45);
       padding: 4px;
-      box-shadow:
-        0 4px 12px rgba(45, 106, 79, 0.14),
-        0 0 0 2px rgba(255, 251, 235, 0.55);
+      box-shadow: 0 4px 12px rgba(45, 106, 79, 0.14), 0 0 0 2px rgba(255, 251, 235, 0.55);
       animation: logoSettle 5.5s ease-in-out infinite;
     }
 
@@ -263,7 +252,6 @@
       50% { transform: scale(1.025); }
     }
 
-    /* Kinetic Woven Sheen on Brand Title */
     .brand-title {
       font-size: clamp(1.42rem, 5.4vw, 1.82rem);
       font-weight: 800;
@@ -294,16 +282,12 @@
 
     @media (prefers-reduced-motion: reduce) {
       .sun-glow, .sun-beam, .frost-field span, .card, .net-mesh,
-      .yarn-strand, .fiber-filament, .weave-stipple, .brand-logo, .brand-title {
+      .yarn-strand, .fiber-filament, .weave-stipple, .brand-logo, .brand-title,
+      .vision-pulse, .flow-line {
         animation: none !important;
       }
-      .yarn-strand, .fiber-filament {
-        stroke-dasharray: none;
-        opacity: 0.72;
-      }
-      .brand-title {
-        -webkit-text-fill-color: #14532d;
-      }
+      .yarn-strand, .fiber-filament { stroke-dasharray: none; opacity: 0.72; }
+      .brand-title { -webkit-text-fill-color: #14532d; }
     }
 
     .container {
@@ -313,7 +297,6 @@
       z-index: 1;
     }
 
-    /* Thin, Sheer Semi-Golden Silk-Cotton Card */
     .card {
       background: var(--silk-cotton);
       backdrop-filter: blur(5px);
@@ -325,11 +308,8 @@
       margin-bottom: 14px;
       animation: cardRise 0.5s ease-out both;
     }
-    @media (min-width: 600px) {
-      .card { padding: 24px 22px; }
-    }
+    @media (min-width: 600px) { .card { padding: 24px 22px; } }
 
-    /* Top Status Ribbon */
     .top-ribbon {
       display: flex;
       flex-wrap: wrap;
@@ -366,7 +346,6 @@
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
     }
 
-    /* Brand Header with Clean Aligned Vertical Stack */
     .brand-header {
       display: flex;
       align-items: center;
@@ -417,16 +396,13 @@
       font-size: 0.95rem;
     }
 
-    /* 3-Pillar Technical Architecture Strip */
     .pillar-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
       margin: 16px 0 18px;
     }
-    @media (min-width: 600px) {
-      .pillar-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    @media (min-width: 600px) { .pillar-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .pillar-card {
       background: rgba(255, 250, 232, 0.36);
@@ -451,7 +427,6 @@
       line-height: 1.32;
     }
 
-    /* Correspondence Notice */
     .notice-box {
       background: var(--notice-bg);
       border: 1px solid var(--notice-border);
@@ -474,7 +449,12 @@
       vertical-align: middle;
     }
 
-    /* Buttons */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -504,6 +484,16 @@
       box-shadow: 0 7px 18px rgba(20, 83, 45, 0.26);
     }
 
+    .btn-vision {
+      background: rgba(255, 252, 242, 0.68);
+      color: var(--primary-deep);
+      width: 100%;
+      font-size: 0.96rem;
+      padding: 12px 18px;
+      border: 1px solid rgba(20, 83, 45, 0.34);
+    }
+    .btn-vision:hover { background: rgba(255, 253, 246, 0.92); }
+
     .btn-outline {
       background: rgba(255, 252, 242, 0.56);
       color: var(--text);
@@ -513,11 +503,143 @@
     }
     .btn-outline:hover { background: rgba(255, 253, 246, 0.82); }
 
-    /* Views */
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Form & Signatures */
+    .vision-deck {
+      background: linear-gradient(145deg, rgba(12, 59, 31, 0.94) 0%, rgba(15, 118, 110, 0.90) 60%, rgba(20, 83, 45, 0.95) 100%);
+      color: #fefce8;
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 10px 26px rgba(12, 59, 31, 0.18);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deck-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .slide-stage { min-height: 225px; position: relative; }
+
+    .v-slide { display: none; animation: slideFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .v-slide.active { display: block; }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-visual {
+      height: 82px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      padding: 8px;
+    }
+
+    .slide-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #99f6e4;
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      font-size: 1.12rem;
+      font-weight: 750;
+      color: #ffffff;
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+
+    .slide-body {
+      font-size: 0.89rem;
+      color: #ecfdf5;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
+    .vision-pulse { animation: nodeBeat 2.8s ease-in-out infinite; transform-origin: center; }
+
+    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+    @keyframes nodeBeat { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .deck-dots { display: flex; align-items: center; gap: 7px; }
+
+    .deck-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .deck-dot.active { width: 24px; background: #fde047; }
+    .deck-nav-btns { display: flex; gap: 6px; }
+
+    .btn-deck {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-deck:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .video-stage {
+      background: rgba(255, 250, 232, 0.45);
+      border: 1px solid rgba(180, 130, 50, 0.42);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .video-frame {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+      margin: 10px 0 8px;
+      border: 1px solid rgba(20, 83, 45, 0.28);
+    }
+
+    .video-frame video { width: 100%; display: block; max-height: 360px; }
+    .video-caption { font-size: 0.82rem; color: var(--muted); margin-bottom: 0; }
+
     label {
       display: block;
       font-size: 0.85rem;
@@ -535,15 +657,8 @@
       font-family: inherit;
       background: rgba(255, 252, 242, 0.65);
     }
-    .sig-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 16px;
-    }
-    @media (min-width: 600px) {
-      .sig-grid { grid-template-columns: 1fr 1fr; }
-    }
+    .sig-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    @media (min-width: 600px) { .sig-grid { grid-template-columns: 1fr 1fr; } }
     .sig-box {
       border: 1px solid rgba(224, 190, 128, 0.50);
       border-radius: 10px;
@@ -571,22 +686,11 @@
       color: #334155;
       margin-top: 14px;
     }
-    .footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 12px;
-      font-weight: 500;
-    }
-    .footer a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 12px; font-weight: 500; }
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <!-- Ambient Snow & Piercing Sunlight Atmosphere -->
   <div class="scenery-layer" aria-hidden="true">
     <div class="sun-glow"></div>
     <div class="sun-beam"></div>
@@ -598,16 +702,14 @@
 
   <div class="container">
 
-    <!-- PAGE 1: CLASSY ABOUT & PARTNER ENTRY -->
     <div id="about-view" class="view active">
       <div class="card">
         <div class="top-ribbon">
-          <span class="status-dot">Partner &amp; Testing Portal</span>
+          <span class="status-dot">Partner and Testing Portal</span>
           <span>Patent App. IN 202641139652</span>
         </div>
 
         <div class="brand-header">
-          <!-- Color-Merged Dynamic Fiber & Netting Loom Around Logo -->
           <div class="logo-loom" aria-hidden="true">
             <svg class="yarn-loom-svg" viewBox="0 0 100 100" fill="none">
               <defs>
@@ -628,7 +730,6 @@
                 </linearGradient>
               </defs>
 
-              <!-- Netted Weave Projection Lattice Matched to Logo Tones -->
               <g class="net-mesh" stroke="#2d6a4f" stroke-width="0.9">
                 <path d="M16 10 Q50 22 84 10" />
                 <path d="M16 90 Q50 78 84 90" />
@@ -640,7 +741,6 @@
                 <path d="M66 6 C75 34 75 66 66 94" stroke="#d96b43" stroke-opacity="0.72" />
               </g>
 
-              <!-- Thick Interlacing Fibers Merging with Logo Perimeter -->
               <path class="yarn-strand" style="--dur: 9.5s; --delay: 0s;" stroke="url(#pwSageGold)" stroke-width="2.7"
                 d="M12 50 C12 19 33 9 50 9 C71 9 88 23 88 50 C88 77 69 91 48 91 C25 91 12 75 12 50 Z" />
               <path class="yarn-strand reverse" style="--dur: 11s; --delay: -2.5s;" stroke="url(#pwTealSky)" stroke-width="2.5"
@@ -650,7 +750,6 @@
               <path class="yarn-strand reverse" style="--dur: 13s; --delay: -7.5s;" stroke="#64b5c8" stroke-width="2.2"
                 d="M35 11 C54 3 65 3 75 13 C93 31 93 69 75 87 C65 97 54 97 35 89 C13 79 13 21 35 11 Z" />
 
-              <!-- Fine Unwinding Fiber Filaments (Echoing Twisted Loop Ends) -->
               <path class="fiber-filament" style="--dur: 6.2s; --delay: -1s;" stroke="#40916c" stroke-width="1.35"
                 d="M22 14 C10 6 4 16 14 26" />
               <path class="fiber-filament" style="--dur: 6.8s; --delay: -2.4s;" stroke="#d4a359" stroke-width="1.35"
@@ -660,7 +759,6 @@
               <path class="fiber-filament" style="--dur: 7.0s; --delay: -4.8s;" stroke="#d96b43" stroke-width="1.35"
                 d="M78 86 C90 94 96 84 86 74" />
 
-              <!-- Stippled Weave Nodes -->
               <g fill="#2d6a4f">
                 <circle class="weave-stipple" style="--delay: 0s;" cx="50" cy="5" r="1.5" />
                 <circle class="weave-stipple" style="--delay: 0.8s;" cx="95" cy="50" r="1.5" fill="#d4a359" />
@@ -693,44 +791,173 @@
           </div>
           <div class="pillar-card">
             <div class="pillar-label">Validation</div>
-            <div class="pillar-value">ISO &amp; Soil Biodegradation</div>
+            <div class="pillar-value">ISO and Soil Biodegradation</div>
           </div>
           <div class="pillar-card">
-            <div class="pillar-label">Origin &amp; IP</div>
-            <div class="pillar-value">Chennai R&amp;D • Class 24</div>
+            <div class="pillar-label">Origin and IP</div>
+            <div class="pillar-value">Chennai R&amp;D | Class 24</div>
           </div>
         </div>
 
         <div class="notice-box">
           <p id="notice-text" style="margin-bottom: 12px;">
             <span class="badge">CORRESPONDENCE NOTICE</span>
-            <strong>Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing &amp; Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA &amp; patent scope.</strong>
+            <strong>Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing and Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA and patent scope.</strong>
           </p>
           <button type="button" class="btn btn-outline" onclick="copyNotice(this)">Copy Notice</button>
         </div>
 
-        <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
-          Partner with Us &rarr;
-        </button>
+        <div class="cta-stack">
+          <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
+            Partner with Us -&gt;
+          </button>
+          <button type="button" class="btn btn-vision" onclick="showView('vision-view')">
+            Vision 2035 and Mechanism Walkthrough -&gt;
+          </button>
+        </div>
       </div>
 
       <div class="footer">
-        M/s. PranaWeave &bull; <a href="https://pranaweave.co.in" target="_blank" rel="noopener">pranaweave.co.in</a> &bull; weave@pranaweave.co.in
+        M/s. PranaWeave | <a href="https://pranaweave.co.in" target="_blank" rel="noopener">pranaweave.co.in</a> | weave@pranaweave.co.in
       </div>
     </div>
 
-    <!-- PAGE 2: NDA & PARTNER EXECUTION PORTAL -->
-    <div id="partner-view" class="view">
+    <div id="vision-view" class="view">
       <div class="card">
-        <div style="margin-bottom: 14px;">
-          <button type="button" class="btn btn-outline" onclick="showView('about-view')">&larr; Back to About</button>
+        <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <button type="button" class="btn btn-outline" onclick="showView('about-view')">&lt;- Back to About</button>
+          <button type="button" class="btn btn-outline" onclick="showView('partner-view')">NDA Portal -&gt;</button>
         </div>
 
         <div class="brand-header">
           <img src="logo.jpg" alt="PranaWeave Logo" class="brand-logo-sm" />
           <div class="brand-meta">
-            <div class="brand-title" style="font-size: 1.25rem;">Partner &amp; Testing Confidentiality Agreement</div>
-            <div class="brand-sub">M/s. PranaWeave &bull; Patent App. IN 202641139652</div>
+            <div class="brand-title" style="font-size: 1.32rem;">Vision 2035: Green Energy and Bio-Adaptive Textiles</div>
+            <div class="brand-sub">From Global Decarbonization to Micro-Pneumatic Garment Physics</div>
+          </div>
+        </div>
+
+        <div class="vision-deck" aria-label="Vision 2035 Presentation Slides">
+          <div class="deck-top">
+            <span>PranaWeave Vision 2035</span>
+            <span id="slideCounter">Slide 1 / 4</span>
+          </div>
+
+          <div class="slide-stage">
+            <div class="v-slide active" data-slide="0">
+              <div class="slide-visual">
+                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
+                  <circle class="vision-pulse" cx="44" cy="31" r="18" stroke="#fde047" stroke-width="2" />
+                  <path d="M44 17 V45 M30 31 H58" stroke="#fde047" stroke-width="1.5" />
+                  <path class="flow-line" d="M70 31 H168" stroke="#99f6e4" stroke-width="2.2" />
+                  <rect x="176" y="15" width="32" height="32" rx="8" stroke="#fde047" stroke-width="2" />
+                  <path d="M184 23 L200 39 M200 23 L184 39" stroke="#86efac" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="slide-kicker">01 | Global Green Energy Transition</div>
+              <div class="slide-title">Decarbonizing Textiles for a 2035 Clean-Energy World</div>
+              <p class="slide-body">
+                As global industry shifts toward renewable power and fossil-free thermal processing by 2035, apparel must move beyond petroleum synthetics toward low-energy, plant-derived cellulosic architecture.
+              </p>
+            </div>
+
+            <div class="v-slide" data-slide="1">
+              <div class="slide-visual">
+                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
+                  <path class="flow-line" d="M24 22 Q72 8 120 22 T216 22" stroke="#99f6e4" stroke-width="2.2" />
+                  <path class="flow-line" d="M24 40 Q72 54 120 40 T216 40" stroke="#fde047" stroke-width="2.2" />
+                  <circle class="vision-pulse" cx="120" cy="31" r="9" fill="#fde047" fill-opacity="0.3" stroke="#fde047" stroke-width="1.8" />
+                </svg>
+              </div>
+              <div class="slide-kicker">02 | Passive Body Thermodynamics</div>
+              <div class="slide-title">Helical Micro-Pneumatic Cooling Without Power Draw</div>
+              <p class="slide-body">
+                By pairing a breathable bio-coated layer with helical micro-pneumatic channels along the cloth stem, natural body heat and pressure differentials drive passive vapor and airflow regulation.
+              </p>
+            </div>
+
+            <div class="v-slide" data-slide="2">
+              <div class="slide-visual">
+                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
+                  <path d="M72 31 A48 20 0 1 1 168 31" stroke="#86efac" stroke-width="2.2" />
+                  <path class="flow-line" d="M168 31 A48 20 0 1 1 72 31" stroke="#fde047" stroke-width="2.2" />
+                  <circle class="vision-pulse" cx="120" cy="31" r="7" fill="#86efac" />
+                </svg>
+              </div>
+              <div class="slide-kicker">03 | Circular Soil-to-Garment Loop</div>
+              <div class="slide-title">Biodegradable Performance Over Microplastic Waste</div>
+              <p class="slide-body">
+                Engineered around cellulosic substrates and bio-based coatings so garments deliver durable comfort during wear while returning cleanly to soil and compost ecosystems at end of life.
+              </p>
+            </div>
+
+            <div class="v-slide" data-slide="3">
+              <div class="slide-visual">
+                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
+                  <circle cx="48" cy="31" r="10" stroke="#fde047" stroke-width="2" />
+                  <path class="flow-line" d="M62 31 H106" stroke="#99f6e4" stroke-width="2" />
+                  <circle cx="120" cy="31" r="10" stroke="#86efac" stroke-width="2" />
+                  <path class="flow-line" d="M134 31 H178" stroke="#99f6e4" stroke-width="2" />
+                  <circle class="vision-pulse" cx="192" cy="31" r="12" fill="#fde047" fill-opacity="0.25" stroke="#fde047" stroke-width="2.2" />
+                </svg>
+              </div>
+              <div class="slide-kicker">04 | R&amp;D to Industrial Scale</div>
+              <div class="slide-title">From Accredited Lab Validation to 2035 Adoption</div>
+              <p class="slide-body">
+                Starting with ISO perspiration, air-permeability, and soil biodegradation benchmarks under Patent App. IN 202641139652, building measurable proof for clean-energy textile partners.
+              </p>
+            </div>
+          </div>
+
+          <div class="deck-controls">
+            <div class="deck-dots" id="deckDots">
+              <button type="button" class="deck-dot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
+              <button type="button" class="deck-dot" onclick="goSlide(1)" aria-label="Slide 2"></button>
+              <button type="button" class="deck-dot" onclick="goSlide(2)" aria-label="Slide 3"></button>
+              <button type="button" class="deck-dot" onclick="goSlide(3)" aria-label="Slide 4"></button>
+            </div>
+            <div class="deck-nav-btns">
+              <button type="button" class="btn-deck" onclick="stepSlide(-1)">&lt;- Prev</button>
+              <button type="button" class="btn-deck" onclick="stepSlide(1)">Next -&gt;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="pillar-label">Stage-by-Stage Physics Walkthrough</div>
+          <h2 style="margin-bottom: 4px;">Bio-Coated Cellulosic and Micro-Pneumatic Mechanism</h2>
+          <p class="video-caption">
+            How the cellulosic fiber core, breathable bio-coating, and helical micro-pneumatic weave ("cloth stem") interact with skin heat, moisture vapor, and air pressure differentials.
+          </p>
+          <div class="video-frame">
+            <video controls preload="metadata" poster="logo.jpg">
+              <source src="vision-mechanism.mp4" type="video/mp4" />
+              Your browser does not support embedded video playback.
+            </video>
+          </div>
+          <p class="video-caption" style="font-size: 0.76rem;">
+            * Upload your downloaded animation file to the repository root as <code>vision-mechanism.mp4</code> to play directly here.
+          </p>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
+          Proceed to Partner and Testing NDA -&gt;
+        </button>
+      </div>
+    </div>
+
+    <div id="partner-view" class="view">
+      <div class="card">
+        <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <button type="button" class="btn btn-outline" onclick="showView('about-view')">&lt;- Back to About</button>
+          <button type="button" class="btn btn-outline" onclick="showView('vision-view')">Vision 2035 -&gt;</button>
+        </div>
+
+        <div class="brand-header">
+          <img src="logo.jpg" alt="PranaWeave Logo" class="brand-logo-sm" />
+          <div class="brand-meta">
+            <div class="brand-title" style="font-size: 1.25rem;">Partner and Testing Confidentiality Agreement</div>
+            <div class="brand-sub">M/s. PranaWeave | Patent App. IN 202641139652</div>
           </div>
         </div>
 
@@ -741,7 +968,7 @@
         <label for="partnerOrg">Partner / Laboratory Organization Name</label>
         <input type="text" id="partnerOrg" placeholder="e.g., SAJ Testing Laboratory" oninput="updateHash()" />
 
-        <label for="partnerRep">Authorized Signatory Name &amp; Designation</label>
+        <label for="partnerRep">Authorized Signatory Name and Designation</label>
         <input type="text" id="partnerRep" placeholder="e.g., Dr. A. Kumar, Lab Director" oninput="updateHash()" />
 
         <label for="agreementDate">Execution Date</label>
@@ -777,6 +1004,42 @@
 
   <script>
     const pads = {};
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function goSlide(index) {
+      const slides = document.querySelectorAll('#vision-view .v-slide');
+      const dots = document.querySelectorAll('#deckDots .deck-dot');
+      const counter = document.getElementById('slideCounter');
+      if (!slides.length) return;
+
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      if (counter) counter.textContent = 'Slide ' + (currentSlide + 1) + ' / ' + slides.length;
+      restartSlideAutoplay();
+    }
+
+    function stepSlide(delta) {
+      goSlide(currentSlide + delta);
+    }
+
+    function restartSlideAutoplay() {
+      if (slideTimer) clearInterval(slideTimer);
+      const visionActive = document.getElementById('vision-view')?.classList.contains('active');
+      if (visionActive) {
+        slideTimer = setInterval(() => {
+          const slides = document.querySelectorAll('#vision-view .v-slide');
+          if (slides.length) {
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            document.querySelectorAll('#deckDots .deck-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            const counter = document.getElementById('slideCounter');
+            if (counter) counter.textContent = 'Slide ' + (currentSlide + 1) + ' / ' + slides.length;
+          }
+        }, 6500);
+      }
+    }
 
     function showView(id) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -784,14 +1047,16 @@
       if (target) target.classList.add('active');
 
       if (target && target.id === 'partner-view') {
-        if (window.location.hash !== '#partner') {
-          window.location.hash = 'partner';
-        }
+        if (window.location.hash !== '#partner') window.location.hash = 'partner';
+      } else if (target && target.id === 'vision-view') {
+        if (window.location.hash !== '#vision') window.location.hash = 'vision';
       } else if (window.location.hash) {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
 
+      restartSlideAutoplay();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
       if (target && target.id === 'partner-view') {
         requestAnimationFrame(() => {
           if (pads.sig1) pads.sig1.resize();
@@ -804,6 +1069,8 @@
     function syncRouteFromHash() {
       if (window.location.hash === '#partner') {
         showView('partner-view');
+      } else if (window.location.hash === '#vision') {
+        showView('vision-view');
       } else {
         showView('about-view');
         updateHash();
@@ -811,7 +1078,7 @@
     }
 
     function copyNotice(btn) {
-      const text = "CORRESPONDENCE NOTICE: Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing & Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA & patent scope.";
+      const text = "CORRESPONDENCE NOTICE: Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing and Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA and patent scope.";
       navigator.clipboard.writeText(text).then(() => {
         const orig = btn.textContent;
         btn.textContent = "Copied!";
