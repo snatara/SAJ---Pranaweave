@@ -43,9 +43,9 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       color: var(--text);
-      line-height: 1.62;
+      line-height: 1.6;
       min-height: 100vh;
-      padding: 16px 14px 36px;
+      padding: 12px 12px 34px;
       position: relative;
       overflow-x: hidden;
       background:
@@ -148,8 +148,8 @@
 
     .logo-loom {
       position: relative;
-      width: 102px;
-      height: 102px;
+      width: 86px;
+      height: 86px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -195,10 +195,10 @@
     .brand-logo {
       position: relative;
       z-index: 2;
-      width: 66px;
-      height: 66px;
+      width: 56px;
+      height: 56px;
       object-fit: contain;
-      border-radius: 15px;
+      border-radius: 13px;
       background: rgba(255, 252, 242, 0.90);
       border: 1px solid rgba(212, 163, 89, 0.45);
       padding: 4px;
@@ -207,8 +207,8 @@
     }
 
     .brand-logo-sm {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       object-fit: contain;
       border-radius: 12px;
       background: rgba(255, 252, 242, 0.90);
@@ -253,7 +253,7 @@
     }
 
     .brand-title {
-      font-size: clamp(1.42rem, 5.4vw, 1.82rem);
+      font-size: clamp(1.36rem, 5.2vw, 1.78rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.08;
@@ -282,8 +282,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .sun-glow, .sun-beam, .frost-field span, .card, .net-mesh,
-      .yarn-strand, .fiber-filament, .weave-stipple, .brand-logo, .brand-title,
-      .vision-pulse, .flow-line {
+      .yarn-strand, .fiber-filament, .weave-stipple, .brand-logo, .brand-title {
         animation: none !important;
       }
       .yarn-strand, .fiber-filament { stroke-dasharray: none; opacity: 0.72; }
@@ -303,23 +302,23 @@
       -webkit-backdrop-filter: blur(5px);
       border: 1px solid var(--silk-border);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 16px 14px;
       box-shadow: 0 4px 16px rgba(146, 106, 36, 0.06);
       margin-bottom: 14px;
       animation: cardRise 0.5s ease-out both;
     }
-    @media (min-width: 600px) { .card { padding: 24px 22px; } }
+    @media (min-width: 600px) { .card { padding: 22px 20px; } }
 
     .top-ribbon {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px 10px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      gap: 6px 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid rgba(180, 130, 50, 0.22);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -331,8 +330,8 @@
       align-items: center;
       gap: 6px;
       color: var(--primary);
-      background: rgba(255, 252, 242, 0.48);
-      border: 1px solid rgba(20, 83, 45, 0.22);
+      background: rgba(255, 252, 242, 0.55);
+      border: 1px solid rgba(20, 83, 45, 0.24);
       padding: 3px 9px;
       border-radius: 999px;
     }
@@ -349,10 +348,10 @@
     .brand-header {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding-bottom: 16px;
+      gap: 12px;
+      padding-bottom: 12px;
       border-bottom: 1px solid rgba(180, 130, 50, 0.24);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .brand-meta {
@@ -365,54 +364,153 @@
     }
 
     .brand-tagline {
-      font-size: clamp(0.65rem, 2.55vw, 0.78rem);
+      font-size: clamp(0.64rem, 2.5vw, 0.76rem);
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--teal);
       text-transform: uppercase;
       line-height: 1.2;
-      white-space: nowrap;
-      margin-top: 5px;
-    }
-
-    .brand-sub {
-      font-size: clamp(0.76rem, 2.9vw, 0.86rem);
-      color: var(--muted);
-      line-height: 1.32;
       margin-top: 4px;
     }
 
+    .brand-sub {
+      font-size: clamp(0.74rem, 2.8vw, 0.84rem);
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 3px;
+    }
+
+    /* ABOVE-THE-FOLD HERO VISION BANNER ON PAGE 1 */
+    .hero-banner {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 83, 45, 0.34);
+      background: linear-gradient(135deg, #0c3b1f 0%, #0f766e 55%, #1e3a8a 100%);
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(12, 59, 31, 0.16);
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      display: block;
+      opacity: 0.92;
+    }
+
+    .hero-overlay {
+      padding: 10px 12px;
+      background: linear-gradient(90deg, rgba(12, 59, 31, 0.95) 0%, rgba(15, 118, 110, 0.92) 100%);
+      color: #ffffff;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #fde047;
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-size: 0.98rem;
+      font-weight: 750;
+      line-height: 1.28;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      font-size: 0.8rem;
+      color: #ecfdf5;
+      line-height: 1.38;
+      margin-top: 3px;
+    }
+
+    /* ABOVE-THE-FOLD DUAL CTA BAR */
+    .cta-row-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 520px) {
+      .cta-row-top { grid-template-columns: 1.15fr 1fr; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.985); }
+
+    .btn-vision-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #14532d 100%);
+      color: #fef08a;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24);
+    }
+    .btn-vision-hero:hover { filter: brightness(1.07); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(20, 83, 45, 0.20);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-outline {
+      background: rgba(255, 252, 242, 0.64);
+      color: var(--text);
+      border: 1px solid rgba(15, 23, 42, 0.20);
+      padding: 8px 13px;
+      font-size: 0.82rem;
+    }
+    .btn-outline:hover { background: rgba(255, 253, 246, 0.88); }
+
     h2 {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 750;
       color: var(--primary);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       letter-spacing: -0.01em;
     }
 
     p {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       color: #0f172a;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .pillar-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      margin: 16px 0 18px;
+      gap: 9px;
+      margin: 14px 0 16px;
     }
     @media (min-width: 600px) { .pillar-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .pillar-card {
-      background: rgba(255, 250, 232, 0.36);
+      background: rgba(255, 250, 232, 0.40);
       border: 1px solid rgba(224, 190, 128, 0.48);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
     }
 
     .pillar-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -421,7 +519,7 @@
     }
 
     .pillar-value {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--primary-deep);
       line-height: 1.32;
@@ -431,16 +529,16 @@
       background: var(--notice-bg);
       border: 1px solid var(--notice-border);
       border-radius: 13px;
-      padding: 14px 16px;
-      margin: 16px 0 20px;
-      font-size: 0.9rem;
+      padding: 13px 14px;
+      margin: 14px 0 4px;
+      font-size: 0.88rem;
     }
 
     .badge {
       display: inline-block;
       background: #0f172a;
       color: #facc15;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       padding: 3px 7px;
@@ -449,71 +547,18 @@
       vertical-align: middle;
     }
 
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 12px 18px;
-      border-radius: 11px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
-    }
-    .btn:active { transform: scale(0.985); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #14532d 0%, #0f766e 100%);
-      color: #ffffff;
-      width: 100%;
-      font-size: 1.02rem;
-      padding: 14px 20px;
-      box-shadow: 0 5px 14px rgba(20, 83, 45, 0.20);
-      letter-spacing: 0.01em;
-    }
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 7px 18px rgba(20, 83, 45, 0.26);
-    }
-
-    .btn-vision {
-      background: rgba(255, 252, 242, 0.68);
-      color: var(--primary-deep);
-      width: 100%;
-      font-size: 0.96rem;
-      padding: 12px 18px;
-      border: 1px solid rgba(20, 83, 45, 0.34);
-    }
-    .btn-vision:hover { background: rgba(255, 253, 246, 0.92); }
-
-    .btn-outline {
-      background: rgba(255, 252, 242, 0.56);
-      color: var(--text);
-      border: 1px solid rgba(15, 23, 42, 0.20);
-      padding: 8px 14px;
-      font-size: 0.84rem;
-    }
-    .btn-outline:hover { background: rgba(255, 253, 246, 0.82); }
-
     .view { display: none; }
     .view.active { display: block; }
 
+    /* VISION 2035 PHOTO BANNER SLIDE DECK */
     .vision-deck {
-      background: linear-gradient(145deg, rgba(12, 59, 31, 0.94) 0%, rgba(15, 118, 110, 0.90) 60%, rgba(20, 83, 45, 0.95) 100%);
+      background: linear-gradient(145deg, rgba(12, 59, 31, 0.96) 0%, rgba(15, 118, 110, 0.93) 60%, rgba(20, 83, 45, 0.96) 100%);
       color: #fefce8;
       border-radius: 16px;
-      padding: 18px 16px;
-      border: 1px solid rgba(250, 204, 21, 0.38);
+      padding: 14px;
+      border: 1px solid rgba(250, 204, 21, 0.42);
       box-shadow: 0 10px 26px rgba(12, 59, 31, 0.18);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       position: relative;
       overflow: hidden;
     }
@@ -523,15 +568,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: #fde047;
     }
 
-    .slide-stage { min-height: 225px; position: relative; }
+    .slide-stage { min-height: 278px; position: relative; }
 
     .v-slide { display: none; animation: slideFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .v-slide.active { display: block; }
@@ -541,20 +586,25 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    .slide-visual {
-      height: 82px;
+    .slide-banner {
+      width: 100%;
+      height: 152px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(253, 224, 71, 0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      padding: 8px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(253,224,71,0.18));
+      border: 1px solid rgba(253, 224, 71, 0.32);
+      margin-bottom: 11px;
+    }
+
+    .slide-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .slide-kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -563,7 +613,7 @@
     }
 
     .slide-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 750;
       color: #ffffff;
       line-height: 1.28;
@@ -571,24 +621,18 @@
     }
 
     .slide-body {
-      font-size: 0.89rem;
+      font-size: 0.87rem;
       color: #ecfdf5;
-      line-height: 1.5;
+      line-height: 1.48;
       margin-bottom: 0;
     }
-
-    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 2.6s linear infinite; }
-    .vision-pulse { animation: nodeBeat 2.8s ease-in-out infinite; transform-origin: center; }
-
-    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
-    @keyframes nodeBeat { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
 
     .deck-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
       padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
@@ -621,7 +665,7 @@
     .btn-deck:hover { background: rgba(255, 255, 255, 0.24); }
 
     .video-stage {
-      background: rgba(255, 250, 232, 0.45);
+      background: rgba(255, 250, 232, 0.48);
       border: 1px solid rgba(180, 130, 50, 0.42);
       border-radius: 14px;
       padding: 14px;
@@ -702,10 +746,11 @@
 
   <div class="container">
 
+    <!-- PAGE 1: ABOVE-THE-FOLD INDIAN VISION BANNER + IMMEDIATE NAVIGATION -->
     <div id="about-view" class="view active">
       <div class="card">
         <div class="top-ribbon">
-          <span class="status-dot">Partner and Testing Portal</span>
+          <span class="status-dot">Made in India | Partner Portal</span>
           <span>Patent App. IN 202641139652</span>
         </div>
 
@@ -771,9 +816,31 @@
 
           <div class="brand-meta">
             <div class="brand-title">PranaWeave</div>
-            <div class="brand-tagline">Bio-Adaptive Textile</div>
+            <div class="brand-tagline">Bio-Adaptive Textile | India</div>
             <div class="brand-sub">Sustainable Bio-Coated Cellulosic Systems</div>
           </div>
+        </div>
+
+        <!-- IMMEDIATELY VISIBLE HERO VISION BANNER (NO SCROLL NEEDED) -->
+        <div class="hero-banner">
+          <img src="banner-siachen.jpg" alt="Indian soldiers at snow-covered Siachen border with Indian flags" />
+          <div class="hero-overlay">
+            <span class="hero-kicker">Vision 2035 | Engineered in India for Extreme Frontiers</span>
+            <div class="hero-title">From Siachen Borders to Deep Mines and Sunlit Coasts</div>
+            <div class="hero-desc">
+              Bio-coated cellulosic and micro-pneumatic garments built for Indian defense forces, mine workers, and clean-energy circular living.
+            </div>
+          </div>
+        </div>
+
+        <!-- IMMEDIATELY VISIBLE ACTION BUTTONS AT TOP -->
+        <div class="cta-row-top">
+          <button type="button" class="btn btn-vision-hero" onclick="showView('vision-view')">
+            Vision 2035 and Mechanism -&gt;
+          </button>
+          <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
+            Partner with Us -&gt;
+          </button>
         </div>
 
         <h2>About PranaWeave</h2>
@@ -795,25 +862,16 @@
           </div>
           <div class="pillar-card">
             <div class="pillar-label">Origin and IP</div>
-            <div class="pillar-value">Chennai R&amp;D | Class 24</div>
+            <div class="pillar-value">Chennai, India | Class 24</div>
           </div>
         </div>
 
         <div class="notice-box">
-          <p id="notice-text" style="margin-bottom: 12px;">
+          <p id="notice-text" style="margin-bottom: 10px;">
             <span class="badge">CORRESPONDENCE NOTICE</span>
             <strong>Official correspondence from weave@pranaweave.co.in relates to M/s. PranaWeave testing and Patent App. IN 202641139652; information shared is confidential to the extent covered under our NDA and patent scope.</strong>
           </p>
           <button type="button" class="btn btn-outline" onclick="copyNotice(this)">Copy Notice</button>
-        </div>
-
-        <div class="cta-stack">
-          <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
-            Partner with Us -&gt;
-          </button>
-          <button type="button" class="btn btn-vision" onclick="showView('vision-view')">
-            Vision 2035 and Mechanism Walkthrough -&gt;
-          </button>
         </div>
       </div>
 
@@ -822,9 +880,10 @@
       </div>
     </div>
 
+    <!-- PAGE 2: VISION 2035 WITH 4 SCENARIO BANNERS + MECHANISM VIDEO -->
     <div id="vision-view" class="view">
       <div class="card">
-        <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+        <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
           <button type="button" class="btn btn-outline" onclick="showView('about-view')">&lt;- Back to About</button>
           <button type="button" class="btn btn-outline" onclick="showView('partner-view')">NDA Portal -&gt;</button>
         </div>
@@ -832,79 +891,63 @@
         <div class="brand-header">
           <img src="logo.jpg" alt="PranaWeave Logo" class="brand-logo-sm" />
           <div class="brand-meta">
-            <div class="brand-title" style="font-size: 1.32rem;">Vision 2035: Green Energy and Bio-Adaptive Textiles</div>
-            <div class="brand-sub">From Global Decarbonization to Micro-Pneumatic Garment Physics</div>
+            <div class="brand-title" style="font-size: 1.28rem;">Vision 2035: Green Energy and Bio-Adaptive Textiles</div>
+            <div class="brand-sub">Indian Innovation Across Extreme Frontiers and Micro-Pneumatic Physics</div>
           </div>
         </div>
 
         <div class="vision-deck" aria-label="Vision 2035 Presentation Slides">
           <div class="deck-top">
-            <span>PranaWeave Vision 2035</span>
+            <span>PranaWeave Vision 2035 | India</span>
             <span id="slideCounter">Slide 1 / 4</span>
           </div>
 
           <div class="slide-stage">
+            <!-- SLIDE 1: SIACHEN & INDIAN DEFENSE FRONTIER -->
             <div class="v-slide active" data-slide="0">
-              <div class="slide-visual">
-                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
-                  <circle class="vision-pulse" cx="44" cy="31" r="18" stroke="#fde047" stroke-width="2" />
-                  <path d="M44 17 V45 M30 31 H58" stroke="#fde047" stroke-width="1.5" />
-                  <path class="flow-line" d="M70 31 H168" stroke="#99f6e4" stroke-width="2.2" />
-                  <rect x="176" y="15" width="32" height="32" rx="8" stroke="#fde047" stroke-width="2" />
-                  <path d="M184 23 L200 39 M200 23 L184 39" stroke="#86efac" stroke-width="2" />
-                </svg>
+              <div class="slide-banner">
+                <img src="banner-siachen.jpg" alt="Indian soldiers at Siachen snow border with Indian flags" />
               </div>
-              <div class="slide-kicker">01 | Global Green Energy Transition</div>
-              <div class="slide-title">Decarbonizing Textiles for a 2035 Clean-Energy World</div>
+              <div class="slide-kicker">01 | High-Altitude Defense and National Pride</div>
+              <div class="slide-title">Protecting Indian Frontiers at Siachen and Sub-Zero Peaks</div>
               <p class="slide-body">
-                As global industry shifts toward renewable power and fossil-free thermal processing by 2035, apparel must move beyond petroleum synthetics toward low-energy, plant-derived cellulosic architecture.
+                Designed in India for extreme high-altitude conditions where soldiers face freezing winds and sudden physical exertion, balancing thermal insulation with moisture-vapor release.
               </p>
             </div>
 
+            <!-- SLIDE 2: SNOW TO SUNLIT WATER & BEACH -->
             <div class="v-slide" data-slide="1">
-              <div class="slide-visual">
-                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
-                  <path class="flow-line" d="M24 22 Q72 8 120 22 T216 22" stroke="#99f6e4" stroke-width="2.2" />
-                  <path class="flow-line" d="M24 40 Q72 54 120 40 T216 40" stroke="#fde047" stroke-width="2.2" />
-                  <circle class="vision-pulse" cx="120" cy="31" r="9" fill="#fde047" fill-opacity="0.3" stroke="#fde047" stroke-width="1.8" />
-                </svg>
+              <div class="slide-banner">
+                <img src="banner-snow-sun.jpg" alt="Person in snow transitioning to sunlight on coastal water and beach" />
               </div>
-              <div class="slide-kicker">02 | Passive Body Thermodynamics</div>
-              <div class="slide-title">Helical Micro-Pneumatic Cooling Without Power Draw</div>
+              <div class="slide-kicker">02 | Snow-to-Sunlight Climate Adaptation</div>
+              <div class="slide-title">Passive Comfort from Alpine Frost to Sunlit Coasts</div>
               <p class="slide-body">
-                By pairing a breathable bio-coated layer with helical micro-pneumatic channels along the cloth stem, natural body heat and pressure differentials drive passive vapor and airflow regulation.
+                Helical micro-pneumatic channels along the bio-coated cellulosic cloth stem respond to skin heat and air pressure differentials without batteries or external power draw.
               </p>
             </div>
 
+            <!-- SLIDE 3: UNDERGROUND MINE WORKERS -->
             <div class="v-slide" data-slide="2">
-              <div class="slide-visual">
-                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
-                  <path d="M72 31 A48 20 0 1 1 168 31" stroke="#86efac" stroke-width="2.2" />
-                  <path class="flow-line" d="M168 31 A48 20 0 1 1 72 31" stroke="#fde047" stroke-width="2.2" />
-                  <circle class="vision-pulse" cx="120" cy="31" r="7" fill="#86efac" />
-                </svg>
+              <div class="slide-banner">
+                <img src="banner-mines.jpg" alt="Mine workers operating inside illuminated underground mine" />
               </div>
-              <div class="slide-kicker">03 | Circular Soil-to-Garment Loop</div>
-              <div class="slide-title">Biodegradable Performance Over Microplastic Waste</div>
+              <div class="slide-kicker">03 | Deep-Mine and Industrial Heat Relief</div>
+              <p class="slide-title">Ventilated Workwear for Underground Mine Workers</p>
               <p class="slide-body">
-                Engineered around cellulosic substrates and bio-based coatings so garments deliver durable comfort during wear while returning cleanly to soil and compost ecosystems at end of life.
+                In high-heat, humid subterranean mines, continuous micro-pneumatic airflow and cellulosic moisture wicking help reduce heat stress while maintaining durable protective coverage.
               </p>
             </div>
 
+            <!-- SLIDE 4: GREEN ENERGY 2035 & CIRCULAR BIODEGRADATION -->
             <div class="v-slide" data-slide="3">
-              <div class="slide-visual">
-                <svg width="240" height="62" viewBox="0 0 240 62" fill="none">
-                  <circle cx="48" cy="31" r="10" stroke="#fde047" stroke-width="2" />
-                  <path class="flow-line" d="M62 31 H106" stroke="#99f6e4" stroke-width="2" />
-                  <circle cx="120" cy="31" r="10" stroke="#86efac" stroke-width="2" />
-                  <path class="flow-line" d="M134 31 H178" stroke="#99f6e4" stroke-width="2" />
-                  <circle class="vision-pulse" cx="192" cy="31" r="12" fill="#fde047" fill-opacity="0.25" stroke="#fde047" stroke-width="2.2" />
-                </svg>
+              <div class="slide-banner">
+                <img src="banner-siachen.jpg" alt="Indian sustainable textile innovation for 2035" />
               </div>
-              <div class="slide-kicker">04 | R&amp;D to Industrial Scale</div>
-              <div class="slide-title">From Accredited Lab Validation to 2035 Adoption</div>
+              <div class="slide-kicker">04 | Green Energy 2035 and Soil Circularity</div>
+              <div class="slide-title">Biodegradable Performance Backed by ISO Validation</div>
               <p class="slide-body">
-                Starting with ISO perspiration, air-permeability, and soil biodegradation benchmarks under Patent App. IN 202641139652, building measurable proof for clean-energy textile partners.
+                Built on renewable plant cellulose and bio-coatings under Patent App. IN 202641139652 so garments eliminate microplastic waste and return cleanly to soil after service.
               </p>
             </div>
           </div>
@@ -930,7 +973,7 @@
             How the cellulosic fiber core, breathable bio-coating, and helical micro-pneumatic weave ("cloth stem") interact with skin heat, moisture vapor, and air pressure differentials.
           </p>
           <div class="video-frame">
-            <video controls preload="metadata" poster="logo.jpg">
+            <video controls preload="metadata" poster="banner-siachen.jpg">
               <source src="vision-mechanism.mp4" type="video/mp4" />
               Your browser does not support embedded video playback.
             </video>
@@ -940,12 +983,13 @@
           </p>
         </div>
 
-        <button type="button" class="btn btn-primary" onclick="showView('partner-view')">
+        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="showView('partner-view')">
           Proceed to Partner and Testing NDA -&gt;
         </button>
       </div>
     </div>
 
+    <!-- PAGE 3: NDA & PARTNER EXECUTION PORTAL -->
     <div id="partner-view" class="view">
       <div class="card">
         <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
@@ -995,7 +1039,7 @@
         </div>
 
         <div style="margin-top: 16px;">
-          <button type="button" class="btn btn-primary" onclick="window.print()">Save / Print Executed Copy (PDF)</button>
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="window.print()">Save / Print Executed Copy (PDF)</button>
         </div>
       </div>
     </div>
